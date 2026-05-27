@@ -1,0 +1,3482 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light" class=""><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>東京自由行｜6天5夜｜可編輯版</title>
+
+  <style>
+    :root{
+      color-scheme: light;
+      --bg: #fbfbfd;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --soft:#f8fafc;
+      --menu:#ffffff;
+      --danger:#b91c1c;
+      --dangerBg:#fff7f7;
+      --shadow: 0 10px 30px rgba(17,24,39,.08);
+      --shadow2: 0 18px 50px rgba(17,24,39,.18);
+      --radius: 18px;
+    }
+    html[data-theme="dark"]{
+      color-scheme: dark;
+      --bg:#0f172a;
+      --card:#111827;
+      --ink:#f8fafc;
+      --muted:#94a3b8;
+      --line:rgba(148,163,184,.28);
+      --soft:#172033;
+      --menu:#111827;
+      --danger:#fca5a5;
+      --dangerBg:rgba(127,29,29,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.28);
+      --shadow2: 0 18px 60px rgba(0,0,0,.46);
+    }
+    *{ box-sizing:border-box; }
+    html.is-lock,
+    html.is-lock body{ overflow:hidden; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "Helvetica Neue", Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% 0%, rgba(124,58,237,.13), transparent 55%),
+        radial-gradient(900px 500px at 95% 5%, rgba(236,72,153,.12), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{ color:inherit; }
+    button,
+    input,
+    textarea,
+    select{ font: inherit; }
+    button{ cursor:pointer; }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      margin-bottom: 18px;
+      position:relative;
+    }
+    .title{ display:flex; flex-direction:column; gap:6px; min-width:0; flex:1 1 320px; }
+    .titleHead{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      min-width:0;
+    }
+    h1{ margin:0; font-size: clamp(24px, 4vw, 36px); letter-spacing: .2px; line-height:1.18; }
+    .titleActions{
+      display:none;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    body.is-edit .titleActions{ display:flex; }
+    @media (max-width:520px){
+      .titleHead{ align-items:flex-start; flex-direction:column; }
+      .titleActions{ width:100%; }
+    }
+    .sub{ margin:0; color:var(--muted); font-size: 14px; line-height:1.5; }
+
+    .topRight{
+      display:flex;
+      justify-content:flex-end;
+      align-items:flex-start;
+      flex:0 0 auto;
+      margin-left:auto;
+      position:relative;
+      z-index:10;
+    }
+    .hamb{
+      width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--line);
+      border-radius:15px;
+      background:rgba(255,255,255,.72);
+      color:var(--ink);
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      backdrop-filter:blur(10px);
+    }
+    html[data-theme="dark"] .hamb{ background:rgba(17,24,39,.72); box-shadow:0 10px 22px rgba(0,0,0,.28); }
+    .hambLines{
+      width:18px;
+      display:grid;
+      gap:4px;
+    }
+    .hambLines span{
+      display:block;
+      height:2px;
+      background:currentColor;
+      border-radius:999px;
+    }
+    .adminMenu{
+      position:absolute;
+      top:50px;
+      right:0;
+      width:min(280px, calc(100vw - 32px));
+      padding:10px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:var(--menu);
+      box-shadow:var(--shadow2);
+      display:none;
+    }
+    .adminMenu.is-open{ display:block; }
+    .menuLabel{
+      padding:6px 8px 10px;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:850;
+    }
+    .menuBtn{
+      width:100%;
+      border:1px solid transparent;
+      border-radius:14px;
+      background:transparent;
+      color:var(--ink);
+      padding:11px 12px;
+      text-align:left;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-size:14px;
+      font-weight:850;
+    }
+    .menuBtn:hover{ background:var(--soft); border-color:var(--line); }
+    .menuBtn.is-active{ color:#7c3aed; background:rgba(124,58,237,.1); }
+    html[data-theme="dark"] .menuBtn.is-active{ color:#c4b5fd; }
+    .menuDivider{ height:1px; background:var(--line); margin:8px 0; }
+
+    .pillbar{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.7);
+      backdrop-filter: blur(6px);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height:34px;
+      text-decoration:none;
+    }
+    html[data-theme="dark"] .pill{ background:rgba(17,24,39,.72); }
+    .pill b{ color: var(--ink); font-weight: 750; }
+    .pill.empty{ opacity:.72; }
+
+    .panel{
+      background: rgba(255,255,255,.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    html[data-theme="dark"] .panel{ background:rgba(15,23,42,.74); }
+
+    details{ --c1:#7c3aed; --c2:#ec4899; }
+    details{
+      border-top:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.66));
+    }
+    html[data-theme="dark"] details{ background:linear-gradient(180deg, rgba(17,24,39,.88), rgba(17,24,39,.58)); }
+    details:first-child{ border-top:none; }
+    summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      min-height:72px;
+    }
+    summary::-webkit-details-marker{ display:none; }
+    .sumL{ display:flex; align-items:center; gap:12px; min-width:0; }
+    .badge{
+      flex:0 0 auto;
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 18%, white), color-mix(in srgb, var(--c2) 18%, white));
+      border:1px solid color-mix(in srgb, var(--c1) 22%, #e5e7eb);
+    }
+    .badge span{ font-weight:900; letter-spacing:.2px; color:#111827; }
+    .sumText{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+    .sumText .day{
+      font-size:14px;
+      font-weight:850;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .sumText .meta{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .summaryActions{ flex:0 0 auto; display:flex; align-items:center; gap:8px; }
+    .chev{
+      flex:0 0 auto;
+      width:36px;
+      height:36px;
+      font-size:15px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.88);
+      display:grid;
+      place-items:center;
+      transition:transform .2s ease;
+      color:#767676;
+    }
+    html[data-theme="dark"] .chev{ background:rgba(15,23,42,.85); color:#cbd5e1; }
+    details[open] .chev{ transform:rotate(180deg); }
+    .content{ padding:0 14px 18px; }
+
+    .editOnly{ display:none !important; }
+    body.is-edit .editOnly{ display:inline-flex !important; }
+    body.is-edit .editOnlyBlock{ display:block !important; }
+    .miniBtn{
+      appearance:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.9);
+      color:var(--ink);
+      border-radius:999px;
+      padding:7px 9px;
+      font-size:12px;
+      font-weight:850;
+      cursor:pointer;
+      line-height:1;
+      text-decoration:none;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+    }
+    html[data-theme="dark"] .miniBtn{ background:rgba(15,23,42,.9); }
+    .miniBtn.danger{ color:var(--danger); background:var(--dangerBg); border-color:rgba(248,113,113,.35); }
+    .miniBtn.primary{
+      color:#4c1d95;
+      border-color: color-mix(in srgb, var(--c1) 32%, #e5e7eb);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 12%, white), color-mix(in srgb, var(--c2) 8%, white));
+    }
+    html[data-theme="dark"] .miniBtn.primary{ color:#f5f3ff; background:linear-gradient(135deg, rgba(124,58,237,.35), rgba(236,72,153,.25)); }
+
+    .tableActions,
+    .spotActions{
+      display:none;
+      margin:0 0 10px;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    body.is-edit .tableActions,
+    body.is-edit .spotActions{ display:flex; }
+
+    .table{
+      width:100%;
+      border-collapse: separate;
+      border-spacing:0;
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:rgba(255,255,255,.94);
+      overflow:hidden;
+      display:none;
+    }
+    html[data-theme="dark"] .table{ background:rgba(17,24,39,.92); }
+    @media (min-width:860px){ .table{ display:table; } }
+    .table th,
+    .table td{
+      padding:10px 10px;
+      border-bottom:1px solid var(--line);
+      vertical-align:middle;
+      text-align:center;
+      font-size:13px;
+      line-height:1.45;
+    }
+    .table th{
+      background:var(--soft);
+      color:var(--muted);
+      font-weight:750;
+      font-size:12px;
+      letter-spacing:.2px;
+      border-bottom:1px solid var(--line);
+    }
+    .table tr:last-child td{ border-bottom:none; }
+    .time{ white-space:nowrap; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:800; text-align:center; }
+    .timeSelectGroup,
+    .dateSelectGroup{
+      display:grid;
+      grid-template-columns:1fr auto 1fr;
+      gap:8px;
+      align-items:center;
+    }
+    .dateSelectGroup{ grid-template-columns:1fr 1fr 1fr; }
+    .selectDash{ color:var(--muted); font-weight:900; text-align:center; }
+    @media (max-width:640px){
+      .timeSelectGroup,
+      .dateSelectGroup{ grid-template-columns:1fr; }
+      .selectDash{ display:none; }
+    }
+    .note{ color:var(--muted); }
+    .nowrap{ white-space:nowrap; }
+    .tdActions{ width:120px; white-space:nowrap; }
+
+    .mSchedule{ display:grid; gap:10px; margin-top:6px; }
+    @media (min-width:860px){ .mSchedule{ display:none; } }
+    .rowCard{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.92);
+      box-shadow:0 10px 22px rgba(17,24,39,.05);
+      overflow:hidden;
+    }
+    html[data-theme="dark"] .rowCard{ background:rgba(17,24,39,.88); box-shadow:0 10px 22px rgba(0,0,0,.22); }
+    .rowTop{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 14%, white), color-mix(in srgb, var(--c2) 10%, white));
+      border-bottom:1px solid color-mix(in srgb, var(--c1) 16%, #e5e7eb);
+    }
+    html[data-theme="dark"] .rowTop{ background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 32%, #111827), color-mix(in srgb, var(--c2) 24%, #111827)); }
+    .rowTop .t{ font-weight:900; font-size:13px; }
+    .rowTop .tag{
+      font-size:12px;
+      color:#0f172a;
+      background:rgba(255,255,255,.75);
+      border:1px solid rgba(229,231,235,.9);
+      padding:6px 10px;
+      border-radius:999px;
+      white-space:nowrap;
+    }
+    html[data-theme="dark"] .rowTop .tag{ color:#f8fafc; background:rgba(15,23,42,.68); border-color:var(--line); }
+    .rowBody{ padding:10px 12px 12px; display:grid; gap:8px; }
+    .rowLine{ display:flex; gap:10px; align-items:flex-start; color:var(--muted); font-size:12px; line-height:1.55; }
+    .rowLine b{ color:var(--ink); font-weight:800; }
+    .rowLine .k{ width:56px; flex:0 0 auto; color:var(--muted); }
+    .mobileActions{ display:none; margin-top:4px; gap:8px; }
+    body.is-edit .mobileActions{ display:flex; }
+
+    .emptyState{
+      border:1px dashed var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.52);
+      color:var(--muted);
+      padding:16px;
+      font-size:13px;
+      line-height:1.55;
+    }
+    html[data-theme="dark"] .emptyState{ background:rgba(17,24,39,.42); }
+
+    .sectionTitle{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      margin:14px 0 10px;
+      gap:10px;
+    }
+    .sectionTitle h3{ margin:0; font-size:14px; font-weight:900; letter-spacing:.2px; }
+    .sectionTitle p{ margin:0; font-size:12px; color:var(--muted); }
+    .grid{ display:grid; gap:12px; grid-template-columns:repeat(12, 1fr); }
+    .spot{
+      position:relative;
+      grid-column:span 12;
+      border:1px solid var(--line);
+      border-radius:16px;
+      overflow:hidden;
+      background:var(--card);
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+    }
+    html[data-theme="dark"] .spot{ box-shadow:0 10px 22px rgba(0,0,0,.24); }
+    @media (min-width:760px){ .spot{ grid-column:span 6; } }
+    .thumb{
+      height:150px;
+      background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 18%, white), color-mix(in srgb, var(--c2) 18%, white));
+      position:relative;
+    }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .thumb::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg, transparent 40%, rgba(15,23,42,.35) 100%);
+      pointer-events:none;
+    }
+    .thumb .label{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.86);
+      border:1px solid rgba(229,231,235,.92);
+      backdrop-filter:blur(6px);
+      font-size:12px;
+      color:#111827;
+      font-weight:900;
+      z-index:2;
+      max-width:calc(100% - 24px);
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .spotBody{ padding:12px; display:flex; flex-direction:column; gap:10px; }
+    .spotBody .desc{ margin:0; font-size:12px; color:var(--muted); line-height:1.55; min-height:18px; }
+    .btnRow{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 10px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--ink);
+      text-decoration:none;
+      font-size:13px;
+      font-weight:900;
+      transition:transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btn:active{ transform:translateY(1px); }
+    .btn.primary{
+      border-color:color-mix(in srgb, var(--c1) 38%, #e5e7eb);
+      background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 14%, white), color-mix(in srgb, var(--c2) 10%, white));
+      color:#111827;
+    }
+    html[data-theme="dark"] .btn.primary{ color:#f8fafc; background:linear-gradient(135deg, color-mix(in srgb, var(--c1) 34%, #111827), color-mix(in srgb, var(--c2) 26%, #111827)); }
+    .btn:hover{ box-shadow:0 12px 20px rgba(17,24,39,.06); }
+    .spotEditActions{
+      position:absolute;
+      right:10px;
+      top:10px;
+      z-index:4;
+      display:none;
+      gap:8px;
+    }
+    body.is-edit .spotEditActions{ display:flex; }
+
+    .modalOverlay{
+      position:fixed;
+      inset:0;
+      z-index:50;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      background:rgba(15,23,42,.55);
+    }
+    .modalOverlay.is-open{ display:flex; }
+    .modal{
+      width:min(760px, 100%);
+      max-height:min(86vh, 760px);
+      overflow:auto;
+      border-radius:22px;
+      background:var(--menu);
+      box-shadow:var(--shadow2);
+      border:1px solid var(--line);
+    }
+    .modalHead{
+      position:sticky;
+      top:0;
+      z-index:2;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:16px 18px;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    html[data-theme="dark"] .modalHead{ background:rgba(17,24,39,.92); }
+    .modalHead h2{ margin:0; font-size:17px; }
+    .xBtn{
+      width:36px;
+      height:36px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--ink);
+      font-size:20px;
+      line-height:1;
+      flex:0 0 auto;
+    }
+    .modalBody{ padding:18px; }
+    .formGrid{ display:grid; grid-template-columns:1fr; gap:14px; }
+    @media (min-width:640px){ .formGrid.two{ grid-template-columns:1fr 1fr; } }
+    .field{ display:grid; gap:6px; }
+    .field label{ font-size:12px; color:var(--muted); font-weight:850; }
+    .field input,
+    .field textarea,
+    .field select{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:11px 12px;
+      background:var(--card);
+      color:var(--ink);
+      outline:none;
+    }
+    .field textarea{ min-height:92px; resize:vertical; line-height:1.55; }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus{
+      border-color:#a78bfa;
+      box-shadow:0 0 0 4px rgba(124,58,237,.12);
+    }
+    .modalFooter{
+      position:sticky;
+      bottom:0;
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      padding:14px 18px 18px;
+      background:rgba(255,255,255,.92);
+      backdrop-filter:blur(10px);
+      border-top:1px solid var(--line);
+      flex-wrap:wrap;
+    }
+    html[data-theme="dark"] .modalFooter{ background:rgba(17,24,39,.92); }
+    .solidBtn{
+      border:none;
+      border-radius:14px;
+      padding:11px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:linear-gradient(135deg, #7c3aed, #ec4899);
+      color:#fff;
+    }
+    .ghostBtn{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:11px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:var(--card);
+      color:var(--ink);
+    }
+    .dangerBtn{
+      border:1px solid rgba(248,113,113,.45);
+      border-radius:14px;
+      padding:11px 16px;
+      font-size:14px;
+      font-weight:900;
+      background:var(--dangerBg);
+      color:var(--danger);
+    }
+    .helpBox{
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:var(--soft);
+      padding:12px;
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.65;
+      white-space:pre-wrap;
+    }
+    .codeBox{
+      width:100%;
+      min-height:260px !important;
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size:12px;
+      line-height:1.6;
+    }
+    .linkList{ display:grid; gap:10px; }
+    .linkItem{
+      border:1px solid var(--line);
+      background:var(--soft);
+      border-radius:16px;
+      padding:12px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:10px;
+    }
+    @media (min-width:700px){ .linkItem{ grid-template-columns:1fr 1.4fr auto; align-items:end; } }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      z-index:80;
+      display:none;
+      padding:11px 14px;
+      border-radius:999px;
+      background:rgba(17,24,39,.92);
+      color:#fff;
+      box-shadow:var(--shadow2);
+      font-size:13px;
+      font-weight:850;
+      max-width:calc(100vw - 32px);
+      text-align:center;
+    }
+    .toast.is-show{ display:block; }
+    footer{ margin-top:16px; color:var(--muted); font-size:12px; text-align:center; }
+  </style>
+</head>
+
+<body class="">
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <div class="titleHead">
+          <h1 id="tripTitle">東京自由行｜6天5夜</h1>
+          <div class="titleActions">
+            <button class="miniBtn primary" type="button" id="inlineEditInfoBtn">編輯</button>
+            <button class="miniBtn primary" type="button" id="inlineAddDayBtn">＋ 新增 Day</button>
+          </div>
+        </div>
+        <p id="tripSub" class="sub">押上住宿・迪士尼・哈利波特影城・拍照散步行程</p>
+      </div>
+
+      <div class="topRight">
+        <button class="hamb" type="button" id="menuToggle" aria-label="開啟管理選單" aria-expanded="false">
+          <span class="hambLines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="adminMenu" id="adminMenu">
+          <div class="menuLabel">管理工具</div>
+          <button class="menuBtn" type="button" id="editToggle"><span>編輯模式</span><span id="editState">OFF</span></button>
+          <button class="menuBtn" type="button" id="themeToggle"><span>深淺模式</span><span id="themeState">Light</span></button>
+          <div class="menuDivider"></div>
+          <button class="menuBtn" type="button" id="importBtn"><span>AI 匯入行程</span><span>JSON</span></button>
+          <button class="menuBtn" type="button" id="exportHtmlBtn"><span>匯出目前 HTML</span><span>下載</span></button>
+          <div class="menuDivider"></div>
+          <button class="menuBtn" type="button" id="resetBtn"><span>恢復預設</span><span>↺</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="pillbar" id="pillbar"><div class="pill ">📍 住宿 <b>Mr Kintaro Hotel Kinshicho</b></div><div class="pill ">✈️ 去程 <b>3/12(四) 長榮航空 桃園 → 成田</b></div><div class="pill ">✈️ 回程 <b>3/17(二) 13:45 星宇航空 成田 → 桃園</b></div><a class="pill" href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener">🔗 <b>入境登記</b></a><a class="pill" href="https://drive.google.com" target="_blank" rel="noopener">🔗 <b>住宿PDF</b></a></div>
+
+    <div class="panel" id="dayPanel">
+        <details style="--c1:#7c3aed; --c2:#ec4899;" data-day-id="id_f547dns95jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D1</span></div>
+              <div class="sumText">
+                <div class="day">Day 1（3/12 週四） 抵達東京・晴空塔</div>
+                <div class="meta">機場 → 押上放行李 → 晴空塔夕陽夜景</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_f547dns95jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_f547dns95jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_f547dns95jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">06:00–07:00</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>前往桃園機場</b></div>
+            <div class="rowLine"><span class="k">交通</span>—</div>
+            <div class="rowLine"><span class="k">備註</span>北門托運？</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_a2aywl2c5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_a2aywl2c5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">08:50–12:55</div>
+            <div class="tag">航班</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>長榮航空 桃園 → 成田</b></div>
+            <div class="rowLine"><span class="k">交通</span>飛機</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_xxlgbxvj5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_xxlgbxvj5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">13:40–14:40</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>成田 → 押上</b></div>
+            <div class="rowLine"><span class="k">交通</span>Skyliner / Access 特急</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_2aeyplq05jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_2aeyplq05jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">15:00–15:30</div>
+            <div class="tag">住宿</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>押上飯店放行李</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵 / 步行</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_nzpszz4r5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_nzpszz4r5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">15:30–20:00</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>晴空塔 Solamachi（夕陽＋夜景＋晚餐）</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_buu4tek25jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_buu4tek25jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">06:00–07:00</td>
+                <td>前往桃園機場</td>
+                <td class="note">—</td>
+                <td class="note">北門托運？</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_a2aywl2c5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_a2aywl2c5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">08:50–12:55</td>
+                <td>長榮航空 桃園 → 成田</td>
+                <td class="note">飛機</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_xxlgbxvj5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_xxlgbxvj5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">13:40–14:40</td>
+                <td>成田 → 押上</td>
+                <td class="note">Skyliner / Access 特急</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_2aeyplq05jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_2aeyplq05jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">15:00–15:30</td>
+                <td>押上飯店放行李</td>
+                <td class="note">地鐵 / 步行</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_nzpszz4r5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_nzpszz4r5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">15:30–20:00</td>
+                <td>晴空塔 Solamachi（夕陽＋夜景＋晚餐）</td>
+                <td class="note">步行</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_f547dns95jhi" data-row-id="id_buu4tek25jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_f547dns95jhi" data-row-id="id_buu4tek25jhi">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_f547dns95jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_f547dns95jhi" data-spot-id="id_464zyj4q5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_f547dns95jhi" data-spot-id="id_464zyj4q5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://zh-tw.skyticket.com/guide/wp-content/uploads/2019/11/1e56037ad91ef60b8e3afa30c61d65a6-e1572571849113.jpg" alt="東京晴空塔" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🗼 東京晴空塔</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">夕陽＋夜景。Solamachi 晚餐。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=東京晴空塔+票券" target="_blank" rel="noopener noreferrer">票券雲端</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tokyo+Skytree" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_f547dns95jhi" data-spot-id="id_awgu926k5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_f547dns95jhi" data-spot-id="id_awgu926k5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/775248639.jpg?k=0f571ff8ac210935bda42260b1c10ebdfb647f66d5389fb222d622378472d8a5&amp;o=" alt="Mr Kintaro Hotel Kinshicho" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🏨 Mr Kintaro Hotel Kinshicho</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">從押上過去比較近，作為本次東京行程住宿點。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">住宿PDF</a>
+              <a class="btn" href="https://maps.app.goo.gl/iJSHwnSDnsvvfxem6" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      
+        <details style="--c1:#2563eb; --c2:#06b6d4;" data-day-id="id_pbiiaowu5jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D2</span></div>
+              <div class="sumText">
+                <div class="day">Day 2（3/13 週五） 東京迪士尼</div>
+                <div class="meta">押上 → 舞濱｜全日園區</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_pbiiaowu5jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_pbiiaowu5jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_pbiiaowu5jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">07:30–08:30</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>押上 → 舞濱</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵 / JR</div>
+            <div class="rowLine"><span class="k">備註</span>半藏門線 → 京葉線</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_1i7u35n05jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_1i7u35n05jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">09:00–21:00</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>東京迪士尼</b></div>
+            <div class="rowLine"><span class="k">交通</span>—</div>
+            <div class="rowLine"><span class="k">備註</span>All day 園區</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_rgej6x4q5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_rgej6x4q5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">07:30–08:30</td>
+                <td>押上 → 舞濱</td>
+                <td class="note">地鐵 / JR</td>
+                <td class="note">半藏門線 → 京葉線</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_1i7u35n05jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_1i7u35n05jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">09:00–21:00</td>
+                <td>東京迪士尼</td>
+                <td class="note">—</td>
+                <td class="note">All day 園區</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_rgej6x4q5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_pbiiaowu5jhi" data-row-id="id_rgej6x4q5jhi">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_pbiiaowu5jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_pbiiaowu5jhi" data-spot-id="id_36cimygf5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_pbiiaowu5jhi" data-spot-id="id_36cimygf5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://static.gltjp.com/glt/data/directory/13000/12318/20211015_095832_47c595c6_w1920.webp" alt="東京迪士尼" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🏰 東京迪士尼</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">安排一整天在園區遊玩，從押上出發前往舞濱。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">票券雲端</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tokyo+Disneyland" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      
+        <details style="--c1:#16a34a; --c2:#22c55e;" data-day-id="id_dhikjyfv5jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D3</span></div>
+              <div class="sumText">
+                <div class="day">Day 3（3/14 週六） 淺草・隅田川・今戶神社・原宿</div>
+                <div class="meta">仲見世 → 河岸散步 → 今戶神社 → 明治神宮 → 原宿晚餐</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_dhikjyfv5jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_dhikjyfv5jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_dhikjyfv5jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">08:00–09:00</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>押上 → 淺草</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行 / 地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_l5hk775w5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_l5hk775w5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">09:00–11:30</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>隅田川河岸散步 → 今戶神社參拜</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>隨便走走</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_x2mvqnox5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_x2mvqnox5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">13:00</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>移動到明治神宮 → 原宿小鼠旗艦店</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵 / JR</div>
+            <div class="rowLine"><span class="k">備註</span>午後走拍照路線很舒服</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_v82izh2l5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_v82izh2l5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">08:00–09:00</td>
+                <td>押上 → 淺草</td>
+                <td class="note">步行 / 地鐵</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_l5hk775w5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_l5hk775w5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">09:00–11:30</td>
+                <td>隅田川河岸散步 → 今戶神社參拜</td>
+                <td class="note">步行</td>
+                <td class="note">隨便走走</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_x2mvqnox5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_x2mvqnox5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">13:00</td>
+                <td>移動到明治神宮 → 原宿小鼠旗艦店</td>
+                <td class="note">地鐵 / JR</td>
+                <td class="note">午後走拍照路線很舒服</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_v82izh2l5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_dhikjyfv5jhi" data-row-id="id_v82izh2l5jhi">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_dhikjyfv5jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_6bbsm6ty5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_6bbsm6ty5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://www.newamazing.com.tw/eweb_newamazing/japan/tokyo/images/asakusa/asakusa-01.jpg" alt="淺草・雷門" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🏮 淺草・雷門</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">早上人少超好拍。仲見世一路逛到淺草寺。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=淺草+雷門" target="_blank" rel="noopener noreferrer">景點資訊</a>
+              <a class="btn" href="https://maps.app.goo.gl/9ZP6orEDNE6V65E2A" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_t7z32d4x5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_t7z32d4x5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://www.bring-you.info/imgs/2019/05/imado-jinja-shrine-12.jpg" alt="今戶神社" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">⛩️ 今戶神社</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">隅田川散步後的參拜景點，作為上午散步終點站。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=今戶神社" target="_blank" rel="noopener noreferrer">景點資訊</a>
+              <a class="btn" href="https://maps.app.goo.gl/yNTjCU7U1vT8himv6" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_0647texi5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_0647texi5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://res.klook.com/images/fl_lossy.progressive,q_65/c_fill,w_1295,h_864/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/uajpzkl1audmpduvydmy/明治神宮＆澀谷全日小團遊.jpg" alt="明治神宮" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">⛩️ 明治神宮</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">適合午後散步與拍照的東京經典神社。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=明治神宮" target="_blank" rel="noopener noreferrer">景點資訊</a>
+              <a class="btn" href="https://maps.app.goo.gl/CoQAKY5eGyRgVaVf7" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_dozhb7dm5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_dhikjyfv5jhi" data-spot-id="id_dozhb7dm5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://myship.7-11.com.tw/i/cgdm/GM2503144408338/2503140508704477.jpg" alt="にしむらゆうじ購買部本店" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">💗 にしむらゆうじ購買部本店</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">小鼠集中營，安排在原宿路線一起逛。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=にしむらゆうじ購買部本店" target="_blank" rel="noopener noreferrer">店家資訊</a>
+              <a class="btn" href="https://maps.app.goo.gl/JVEH5XyozCkRxhV98" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      
+        <details style="--c1:#f59e0b; --c2:#fb7185;" data-day-id="id_9bwrm9885jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D4</span></div>
+              <div class="sumText">
+                <div class="day">Day 4（3/15 週日） 哈利波特影城</div>
+                <div class="meta">押上 → 豐島園｜影城 12:00–17:00</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_9bwrm9885jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_9bwrm9885jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_9bwrm9885jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">10:30–11:30</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>押上 → 豐島園</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_dupk4nz05jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_dupk4nz05jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">12:00–17:00</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>哈利波特影城</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_citprcad5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_citprcad5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">17:00–18:00</div>
+            <div class="tag">用餐</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>A. 回押上 / B. 去池袋</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>看體力決定</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_pncmdb6j5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_pncmdb6j5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">10:30–11:30</td>
+                <td>押上 → 豐島園</td>
+                <td class="note">地鐵</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_dupk4nz05jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_dupk4nz05jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">12:00–17:00</td>
+                <td>哈利波特影城</td>
+                <td class="note">步行</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_citprcad5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_citprcad5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">17:00–18:00</td>
+                <td>A. 回押上 / B. 去池袋</td>
+                <td class="note">地鐵</td>
+                <td class="note">看體力決定</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_pncmdb6j5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_9bwrm9885jhi" data-row-id="id_pncmdb6j5jhi">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_9bwrm9885jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_9bwrm9885jhi" data-spot-id="id_8vwr81yj5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_9bwrm9885jhi" data-spot-id="id_8vwr81yj5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://static.gltjp.com/glt/data/article/21000/20324/20251104_155516_a3d06aad_w1920.webp" alt="哈利波特影城" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🪄 哈利波特影城</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">位於豐島園的哈利波特影城，安排 12:00–17:00 入場參觀。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">票券雲端</a>
+              <a class="btn" href="https://maps.app.goo.gl/2X8j5wDexbivBUdN6" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_9bwrm9885jhi" data-spot-id="id_4ncd8ggb5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_9bwrm9885jhi" data-spot-id="id_4ncd8ggb5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://static.gltjp.com/glt/data/article/21000/20300/20230426_130939_b50da33f_w1920.webp" alt="池袋" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🛍️ 池袋</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">影城結束如果還有力氣，可以去池袋吃晚餐或逛街。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=池袋" target="_blank" rel="noopener noreferrer">景點資訊</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ikebukuro+Station" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      
+        <details style="--c1:#db2777; --c2:#8b5cf6;" data-day-id="id_ux0fazdf5jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D5</span></div>
+              <div class="sumText">
+                <div class="day">Day 5（3/16 週一） 築地・港區散步・teamLab Planets</div>
+                <div class="meta">築地早午餐 → 芝公園鐵塔外觀 → 豐洲 teamLab</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_ux0fazdf5jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_ux0fazdf5jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_ux0fazdf5jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">08:00</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>押上 → 築地</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>半藏門線 → 日比谷線</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_uqdwo4sh5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_uqdwo4sh5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">09:00–10:30</div>
+            <div class="tag">用餐</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>築地市場早午餐</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_1rccysn25jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_1rccysn25jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">10:30–11:30</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>築地 → 芝公園</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v8b7y0pr5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v8b7y0pr5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">11:30–13:30</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>芝公園＋東京鐵塔外觀</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>不上塔</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_6tydx8kd5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_6tydx8kd5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">13:30–14:30</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>芝公園 → 豐洲</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_sni3mecp5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_sni3mecp5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">15:00–17:30</div>
+            <div class="tag">景點</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>teamLab Planets（預約時段）</b></div>
+            <div class="rowLine"><span class="k">交通</span>步行</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_ms5iz2q25jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_ms5iz2q25jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">18:00</div>
+            <div class="tag">用餐</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>A. 回押上 Solamachi / B. 澀谷</b></div>
+            <div class="rowLine"><span class="k">交通</span>地鐵</div>
+            <div class="rowLine"><span class="k">備註</span>—</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v74ise4t5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v74ise4t5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">08:00</td>
+                <td>押上 → 築地</td>
+                <td class="note">地鐵</td>
+                <td class="note">半藏門線 → 日比谷線</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_uqdwo4sh5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_uqdwo4sh5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">09:00–10:30</td>
+                <td>築地市場早午餐</td>
+                <td class="note">步行</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_1rccysn25jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_1rccysn25jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">10:30–11:30</td>
+                <td>築地 → 芝公園</td>
+                <td class="note">地鐵</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v8b7y0pr5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v8b7y0pr5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">11:30–13:30</td>
+                <td>芝公園＋東京鐵塔外觀</td>
+                <td class="note">步行</td>
+                <td class="note">不上塔</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_6tydx8kd5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_6tydx8kd5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">13:30–14:30</td>
+                <td>芝公園 → 豐洲</td>
+                <td class="note">地鐵</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_sni3mecp5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_sni3mecp5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">15:00–17:30</td>
+                <td>teamLab Planets（預約時段）</td>
+                <td class="note">步行</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_ms5iz2q25jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_ms5iz2q25jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">18:00</td>
+                <td>A. 回押上 Solamachi / B. 澀谷</td>
+                <td class="note">地鐵</td>
+                <td class="note">—</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v74ise4t5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_ux0fazdf5jhi" data-row-id="id_v74ise4t5jhi">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_ux0fazdf5jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_tyc3va6u5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_tyc3va6u5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://d1grca2t3zpuug.cloudfront.net/2025/10/2025tsukijimarket1-860x500-1759582599.webp" alt="築地市場" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🍣 築地市場</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">早午餐＋邊走邊吃很適合。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=築地市場+美食" target="_blank" rel="noopener noreferrer">店家資訊</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tsukiji+Outer+Market" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_iessfsjb5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_iessfsjb5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://static.gltjp.com/glt/data/article/13000/12052/20191110_220429_a19d59a4_w1920.webp" alt="芝公園・東京鐵塔" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🗼 芝公園・東京鐵塔</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">走拍路線很美：芝公園綠地＋鐵塔外觀。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=芝公園+東京鐵塔" target="_blank" rel="noopener noreferrer">景點資訊</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Shiba+Park+Tokyo+Tower" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_csweb7sa5jhi">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_ux0fazdf5jhi" data-spot-id="id_csweb7sa5jhi">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="https://assets.team-lab.com/b5EBo9Uo-OK6SM09ZTkEZQ/WEFZVD8F8CsVTWYVnwxbFB/width=3840,quality=100" alt="teamLab Planets" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">🎨 teamLab Planets</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">安排在豐洲的沉浸式展覽，預約時段為 15:00–17:30。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://drive.google.com" target="_blank" rel="noopener noreferrer">票券雲端</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=teamLab+Planets+TOKYO" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      
+        <details style="--c1:#334155; --c2:#64748b;" data-day-id="id_tgde5z325jhi">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D6</span></div>
+              <div class="sumText">
+                <div class="day">Day 6（3/17 週二） 返程</div>
+                <div class="meta">退房 → 機場 → 回家</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="id_tgde5z325jhi">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="id_tgde5z325jhi">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="id_tgde5z325jhi">＋ 新增行程</button>
+            </div>
+            <div class="mSchedule">
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">09:30–10:30</div>
+            <div class="tag">移動</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>退房 → 成田機場</b></div>
+            <div class="rowLine"><span class="k">交通</span>Skyliner / Access 特急</div>
+            <div class="rowLine"><span class="k">備註</span>預留充足時間</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_tgde5z325jhi" data-row-id="id_fr6l3e8h5jhi">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_tgde5z325jhi" data-row-id="id_fr6l3e8h5jhi">刪除</button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">13:45–16:50</div>
+            <div class="tag">航班</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>星宇航空 成田 → 桃園</b></div>
+            <div class="rowLine"><span class="k">交通</span>飛機</div>
+            <div class="rowLine"><span class="k">備註</span>回程</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_tgde5z325jhi" data-row-id="id_jjc27vth5jhj">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_tgde5z325jhi" data-row-id="id_jjc27vth5jhj">刪除</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td class="time">09:30–10:30</td>
+                <td>退房 → 成田機場</td>
+                <td class="note">Skyliner / Access 特急</td>
+                <td class="note">預留充足時間</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_tgde5z325jhi" data-row-id="id_fr6l3e8h5jhi">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_tgde5z325jhi" data-row-id="id_fr6l3e8h5jhi">刪除</button>
+                </td>
+              </tr>
+            
+              <tr>
+                <td class="time">13:45–16:50</td>
+                <td>星宇航空 成田 → 桃園</td>
+                <td class="note">飛機</td>
+                <td class="note">回程</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="id_tgde5z325jhi" data-row-id="id_jjc27vth5jhj">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="id_tgde5z325jhi" data-row-id="id_jjc27vth5jhj">刪除</button>
+                </td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="id_tgde5z325jhi">＋ 新增景點卡</button>
+            </div>
+            <div class="grid">
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="id_tgde5z325jhi" data-spot-id="id_qwovd9s25jhj">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="id_tgde5z325jhi" data-spot-id="id_qwovd9s25jhj">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E" alt="成田機場" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'900'%20height%3D'450'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'g'%20x1%3D'0'%20x2%3D'1'%3E%3Cstop%20stop-color%3D'%23e9d5ff'%2F%3E%3Cstop%20offset%3D'1'%20stop-color%3D'%23fbcfe8'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D'900'%20height%3D'450'%20fill%3D'url(%23g)'%2F%3E%3Ctext%20x%3D'50%25'%20y%3D'50%25'%20dominant-baseline%3D'middle'%20text-anchor%3D'middle'%20font-family%3D'Arial'%20font-size%3D'34'%20fill%3D'%23334155'%3ENo%20Image%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="label">✈️ 成田機場</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">退房後從押上前往成田機場，搭乘星宇航空返回桃園。</p>
+            <div class="btnRow" style="grid-template-columns:1fr 1fr;">
+              <a class="btn primary" href="https://www.google.com/search?q=成田機場" target="_blank" rel="noopener noreferrer">機場資訊</a>
+              <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Narita+International+Airport" target="_blank" rel="noopener noreferrer">Google Map</a>
+            </div>
+          </div>
+        </article>
+      </div>
+          </div>
+        </details>
+      </div>
+
+    <footer>本頁目前使用瀏覽器 localStorage 本地保存；要部署目前版本時，請從右上選單匯出 HTML。</footer>
+  </div>
+
+  <div class="modalOverlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <h2 id="modalTitle">編輯標題 / 上方資訊</h2>
+        <button class="xBtn" type="button" id="modalClose" aria-label="關閉">×</button>
+      </div>
+      <form id="modalForm">
+        <div class="modalBody" id="modalBody">
+        <div class="formGrid two">
+          <div class="field"><label>頁面主標題</label><input name="title" value="東京自由行｜6天5夜" placeholder="例如：東京自由行｜行程一覽"></div>
+          <div class="field"><label>副標 / 說明文字</label><input name="subtitle" value="押上住宿・迪士尼・哈利波特影城・拍照散步行程" placeholder="例如：6天5夜・押上住宿"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>住宿</label><input name="stay" value="Mr Kintaro Hotel Kinshicho" placeholder="例如：押上 / 新宿 / 飯店名稱"></div>
+        </div>
+        <div style="height:16px"></div>
+        <div class="formGrid two">
+          <div class="field">
+            <label>去程日期</label>
+            <div class="dateSelectGroup">
+              <select name="outboundMonth"><option value="">月份</option><option value="1">1月</option><option value="2">2月</option><option value="3" selected="">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select>
+              <select name="outboundDate"><option value="">日期</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="4">4日</option><option value="5">5日</option><option value="6">6日</option><option value="7">7日</option><option value="8">8日</option><option value="9">9日</option><option value="10">10日</option><option value="11">11日</option><option value="12" selected="">12日</option><option value="13">13日</option><option value="14">14日</option><option value="15">15日</option><option value="16">16日</option><option value="17">17日</option><option value="18">18日</option><option value="19">19日</option><option value="20">20日</option><option value="21">21日</option><option value="22">22日</option><option value="23">23日</option><option value="24">24日</option><option value="25">25日</option><option value="26">26日</option><option value="27">27日</option><option value="28">28日</option><option value="29">29日</option><option value="30">30日</option><option value="31">31日</option></select>
+              <select name="outboundWeekday"><option value="">星期</option><option value="週一">週一</option><option value="週二">週二</option><option value="週三">週三</option><option value="週四" selected="">週四</option><option value="週五">週五</option><option value="週六">週六</option><option value="週日">週日</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label>去程時間</label>
+            <div class="timeSelectGroup">
+              <select name="outboundStartTime"><option value="">時間</option><option value="00:00">00:00</option><option value="00:15">00:15</option><option value="00:30">00:30</option><option value="00:45">00:45</option><option value="01:00">01:00</option><option value="01:15">01:15</option><option value="01:30">01:30</option><option value="01:45">01:45</option><option value="02:00">02:00</option><option value="02:15">02:15</option><option value="02:30">02:30</option><option value="02:45">02:45</option><option value="03:00">03:00</option><option value="03:15">03:15</option><option value="03:30">03:30</option><option value="03:45">03:45</option><option value="04:00">04:00</option><option value="04:15">04:15</option><option value="04:30">04:30</option><option value="04:45">04:45</option><option value="05:00">05:00</option><option value="05:15">05:15</option><option value="05:30">05:30</option><option value="05:45">05:45</option><option value="06:00">06:00</option><option value="06:15">06:15</option><option value="06:30">06:30</option><option value="06:45">06:45</option><option value="07:00">07:00</option><option value="07:15">07:15</option><option value="07:30">07:30</option><option value="07:45">07:45</option><option value="08:00">08:00</option><option value="08:15">08:15</option><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option><option value="21:15">21:15</option><option value="21:30">21:30</option><option value="21:45">21:45</option><option value="22:00">22:00</option><option value="22:15">22:15</option><option value="22:30">22:30</option><option value="22:45">22:45</option><option value="23:00">23:00</option><option value="23:15">23:15</option><option value="23:30">23:30</option><option value="23:45">23:45</option></select>
+              <span class="selectDash">-</span>
+              <select name="outboundEndTime"><option value="">時間</option><option value="00:00">00:00</option><option value="00:15">00:15</option><option value="00:30">00:30</option><option value="00:45">00:45</option><option value="01:00">01:00</option><option value="01:15">01:15</option><option value="01:30">01:30</option><option value="01:45">01:45</option><option value="02:00">02:00</option><option value="02:15">02:15</option><option value="02:30">02:30</option><option value="02:45">02:45</option><option value="03:00">03:00</option><option value="03:15">03:15</option><option value="03:30">03:30</option><option value="03:45">03:45</option><option value="04:00">04:00</option><option value="04:15">04:15</option><option value="04:30">04:30</option><option value="04:45">04:45</option><option value="05:00">05:00</option><option value="05:15">05:15</option><option value="05:30">05:30</option><option value="05:45">05:45</option><option value="06:00">06:00</option><option value="06:15">06:15</option><option value="06:30">06:30</option><option value="06:45">06:45</option><option value="07:00">07:00</option><option value="07:15">07:15</option><option value="07:30">07:30</option><option value="07:45">07:45</option><option value="08:00">08:00</option><option value="08:15">08:15</option><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option><option value="21:15">21:15</option><option value="21:30">21:30</option><option value="21:45">21:45</option><option value="22:00">22:00</option><option value="22:15">22:15</option><option value="22:30">22:30</option><option value="22:45">22:45</option><option value="23:00">23:00</option><option value="23:15">23:15</option><option value="23:30">23:30</option><option value="23:45">23:45</option></select>
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;"><label>去程航班 / 交通說明</label><input name="outboundText" value="長榮航空 桃園 → 成田" placeholder="例如：長榮航空 桃園 → 成田"></div>
+          <div class="field">
+            <label>回程日期</label>
+            <div class="dateSelectGroup">
+              <select name="inboundMonth"><option value="">月份</option><option value="1">1月</option><option value="2">2月</option><option value="3" selected="">3月</option><option value="4">4月</option><option value="5">5月</option><option value="6">6月</option><option value="7">7月</option><option value="8">8月</option><option value="9">9月</option><option value="10">10月</option><option value="11">11月</option><option value="12">12月</option></select>
+              <select name="inboundDate"><option value="">日期</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="4">4日</option><option value="5">5日</option><option value="6">6日</option><option value="7">7日</option><option value="8">8日</option><option value="9">9日</option><option value="10">10日</option><option value="11">11日</option><option value="12">12日</option><option value="13">13日</option><option value="14">14日</option><option value="15">15日</option><option value="16">16日</option><option value="17" selected="">17日</option><option value="18">18日</option><option value="19">19日</option><option value="20">20日</option><option value="21">21日</option><option value="22">22日</option><option value="23">23日</option><option value="24">24日</option><option value="25">25日</option><option value="26">26日</option><option value="27">27日</option><option value="28">28日</option><option value="29">29日</option><option value="30">30日</option><option value="31">31日</option></select>
+              <select name="inboundWeekday"><option value="">星期</option><option value="週一">週一</option><option value="週二" selected="">週二</option><option value="週三">週三</option><option value="週四">週四</option><option value="週五">週五</option><option value="週六">週六</option><option value="週日">週日</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label>回程時間</label>
+            <div class="timeSelectGroup">
+              <select name="inboundStartTime"><option value="">時間</option><option value="00:00">00:00</option><option value="00:15">00:15</option><option value="00:30">00:30</option><option value="00:45">00:45</option><option value="01:00">01:00</option><option value="01:15">01:15</option><option value="01:30">01:30</option><option value="01:45">01:45</option><option value="02:00">02:00</option><option value="02:15">02:15</option><option value="02:30">02:30</option><option value="02:45">02:45</option><option value="03:00">03:00</option><option value="03:15">03:15</option><option value="03:30">03:30</option><option value="03:45">03:45</option><option value="04:00">04:00</option><option value="04:15">04:15</option><option value="04:30">04:30</option><option value="04:45">04:45</option><option value="05:00">05:00</option><option value="05:15">05:15</option><option value="05:30">05:30</option><option value="05:45">05:45</option><option value="06:00">06:00</option><option value="06:15">06:15</option><option value="06:30">06:30</option><option value="06:45">06:45</option><option value="07:00">07:00</option><option value="07:15">07:15</option><option value="07:30">07:30</option><option value="07:45">07:45</option><option value="08:00">08:00</option><option value="08:15">08:15</option><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45" selected="">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option><option value="21:15">21:15</option><option value="21:30">21:30</option><option value="21:45">21:45</option><option value="22:00">22:00</option><option value="22:15">22:15</option><option value="22:30">22:30</option><option value="22:45">22:45</option><option value="23:00">23:00</option><option value="23:15">23:15</option><option value="23:30">23:30</option><option value="23:45">23:45</option></select>
+              <span class="selectDash">-</span>
+              <select name="inboundEndTime"><option value="">時間</option><option value="00:00">00:00</option><option value="00:15">00:15</option><option value="00:30">00:30</option><option value="00:45">00:45</option><option value="01:00">01:00</option><option value="01:15">01:15</option><option value="01:30">01:30</option><option value="01:45">01:45</option><option value="02:00">02:00</option><option value="02:15">02:15</option><option value="02:30">02:30</option><option value="02:45">02:45</option><option value="03:00">03:00</option><option value="03:15">03:15</option><option value="03:30">03:30</option><option value="03:45">03:45</option><option value="04:00">04:00</option><option value="04:15">04:15</option><option value="04:30">04:30</option><option value="04:45">04:45</option><option value="05:00">05:00</option><option value="05:15">05:15</option><option value="05:30">05:30</option><option value="05:45">05:45</option><option value="06:00">06:00</option><option value="06:15">06:15</option><option value="06:30">06:30</option><option value="06:45">06:45</option><option value="07:00">07:00</option><option value="07:15">07:15</option><option value="07:30">07:30</option><option value="07:45">07:45</option><option value="08:00">08:00</option><option value="08:15">08:15</option><option value="08:30">08:30</option><option value="08:45">08:45</option><option value="09:00">09:00</option><option value="09:15">09:15</option><option value="09:30">09:30</option><option value="09:45">09:45</option><option value="10:00">10:00</option><option value="10:15">10:15</option><option value="10:30">10:30</option><option value="10:45">10:45</option><option value="11:00">11:00</option><option value="11:15">11:15</option><option value="11:30">11:30</option><option value="11:45">11:45</option><option value="12:00">12:00</option><option value="12:15">12:15</option><option value="12:30">12:30</option><option value="12:45">12:45</option><option value="13:00">13:00</option><option value="13:15">13:15</option><option value="13:30">13:30</option><option value="13:45">13:45</option><option value="14:00">14:00</option><option value="14:15">14:15</option><option value="14:30">14:30</option><option value="14:45">14:45</option><option value="15:00">15:00</option><option value="15:15">15:15</option><option value="15:30">15:30</option><option value="15:45">15:45</option><option value="16:00">16:00</option><option value="16:15">16:15</option><option value="16:30">16:30</option><option value="16:45">16:45</option><option value="17:00">17:00</option><option value="17:15">17:15</option><option value="17:30">17:30</option><option value="17:45">17:45</option><option value="18:00">18:00</option><option value="18:15">18:15</option><option value="18:30">18:30</option><option value="18:45">18:45</option><option value="19:00">19:00</option><option value="19:15">19:15</option><option value="19:30">19:30</option><option value="19:45">19:45</option><option value="20:00">20:00</option><option value="20:15">20:15</option><option value="20:30">20:30</option><option value="20:45">20:45</option><option value="21:00">21:00</option><option value="21:15">21:15</option><option value="21:30">21:30</option><option value="21:45">21:45</option><option value="22:00">22:00</option><option value="22:15">22:15</option><option value="22:30">22:30</option><option value="22:45">22:45</option><option value="23:00">23:00</option><option value="23:15">23:15</option><option value="23:30">23:30</option><option value="23:45">23:45</option></select>
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;"><label>回程航班 / 交通說明</label><input name="inboundText" value="星宇航空 成田 → 桃園" placeholder="例如：星宇航空 成田 → 桃園"></div>
+        </div>
+        <div style="height:16px"></div>
+        <div class="field">
+          <label>自訂連結按鈕</label>
+          <div class="linkList" id="linkList">
+            
+        <div class="linkItem">
+          <div class="field"><label>按鈕名稱</label><input data-link-label="" value="入境登記" placeholder="例如：入境登記"></div>
+          <div class="field"><label>連結 URL</label><input data-link-url="" value="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" placeholder="https://..."></div>
+          <button class="miniBtn danger" type="button" data-remove-link="">刪除</button>
+        </div>
+      
+        <div class="linkItem">
+          <div class="field"><label>按鈕名稱</label><input data-link-label="" value="住宿PDF" placeholder="例如：入境登記"></div>
+          <div class="field"><label>連結 URL</label><input data-link-url="" value="https://drive.google.com/drive/folders/1Oljcr0JhJu0DPyyZ7o1qlp_6OfjqwXnR?usp=sharing" placeholder="https://..."></div>
+          <button class="miniBtn danger" type="button" data-remove-link="">刪除</button>
+        </div>
+      
+          </div>
+          <button class="miniBtn primary" style="width:max-content; margin-top:10px;" type="button" id="addLinkField">＋ 新增連結按鈕</button>
+        </div>
+      </div>
+        <div class="modalFooter" id="modalFooter"><button class="ghostBtn" type="button" data-modal-cancel="">取消</button><button class="solidBtn" type="submit">儲存</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已關閉編輯模式</div>
+
+  <script id="trip-data-json" type="application/json">
+{
+  "title": "東京自由行｜6天5夜",
+  "subtitle": "押上住宿・迪士尼・哈利波特影城・拍照散步行程",
+  "info": {
+    "stay": "Mr Kintaro Hotel Kinshicho",
+    "outbound": "3/12(四) 長榮航空 桃園 → 成田",
+    "inbound": "3/17(二) 13:45 星宇航空 成田 → 桃園",
+    "outboundMonth": "3",
+    "outboundDate": "12",
+    "outboundWeekday": "週四",
+    "outboundStartTime": "",
+    "outboundEndTime": "",
+    "outboundText": "長榮航空 桃園 → 成田",
+    "inboundMonth": "3",
+    "inboundDate": "17",
+    "inboundWeekday": "週二",
+    "inboundStartTime": "13:45",
+    "inboundEndTime": "",
+    "inboundText": "星宇航空 成田 → 桃園",
+    "links": [
+      {
+        "id": "id_q2t87j1pgen7",
+        "label": "入境登記",
+        "url": "https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/"
+      },
+      {
+        "id": "id_5xtmoatagen7",
+        "label": "住宿PDF",
+        "url": "https://drive.google.com"
+      }
+    ]
+  },
+  "days": [
+    {
+      "id": "id_f547dns95jhi",
+      "number": 1,
+      "title": "Day 1（3/12 週四）抵達東京・晴空塔",
+      "theme": "抵達東京・晴空塔",
+      "month": "3",
+      "date": "12",
+      "weekday": "週四",
+      "meta": "機場 → 押上放行李 → 晴空塔夕陽夜景",
+      "colorIndex": 0,
+      "rows": [
+        {
+          "id": "id_a2aywl2c5jhi",
+          "time": "06:00–07:00",
+          "startTime": "06:00",
+          "endTime": "07:00",
+          "tag": "移動",
+          "title": "前往桃園機場",
+          "transport": "",
+          "note": "北門托運？"
+        },
+        {
+          "id": "id_xxlgbxvj5jhi",
+          "time": "08:50–12:55",
+          "startTime": "08:50",
+          "endTime": "12:55",
+          "tag": "航班",
+          "title": "長榮航空 桃園 → 成田",
+          "transport": "飛機",
+          "note": ""
+        },
+        {
+          "id": "id_2aeyplq05jhi",
+          "time": "13:40–14:40",
+          "startTime": "13:40",
+          "endTime": "14:40",
+          "tag": "移動",
+          "title": "成田 → 押上",
+          "transport": "Skyliner / Access 特急",
+          "note": ""
+        },
+        {
+          "id": "id_nzpszz4r5jhi",
+          "time": "15:00–15:30",
+          "startTime": "15:00",
+          "endTime": "15:30",
+          "tag": "住宿",
+          "title": "押上飯店放行李",
+          "transport": "地鐵 / 步行",
+          "note": ""
+        },
+        {
+          "id": "id_buu4tek25jhi",
+          "time": "15:30–20:00",
+          "startTime": "15:30",
+          "endTime": "20:00",
+          "tag": "景點",
+          "title": "晴空塔 Solamachi（夕陽＋夜景＋晚餐）",
+          "transport": "步行",
+          "note": ""
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_464zyj4q5jhi",
+          "name": "東京晴空塔",
+          "emoji": "🗼",
+          "image": "https://zh-tw.skyticket.com/guide/wp-content/uploads/2019/11/1e56037ad91ef60b8e3afa30c61d65a6-e1572571849113.jpg",
+          "desc": "夕陽＋夜景。Solamachi 晚餐。",
+          "primaryText": "票券雲端",
+          "primaryUrl": "https://www.google.com/search?q=東京晴空塔+票券",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree"
+        },
+        {
+          "id": "id_awgu926k5jhi",
+          "name": "Mr Kintaro Hotel Kinshicho",
+          "emoji": "🏨",
+          "image": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/775248639.jpg?k=0f571ff8ac210935bda42260b1c10ebdfb647f66d5389fb222d622378472d8a5&o=",
+          "desc": "從押上過去比較近，作為本次東京行程住宿點。",
+          "primaryText": "住宿PDF",
+          "primaryUrl": "https://drive.google.com",
+          "mapUrl": "https://maps.app.goo.gl/iJSHwnSDnsvvfxem6"
+        }
+      ]
+    },
+    {
+      "id": "id_pbiiaowu5jhi",
+      "number": 2,
+      "title": "Day 2（3/13 週五）東京迪士尼",
+      "theme": "東京迪士尼",
+      "month": "3",
+      "date": "13",
+      "weekday": "週五",
+      "meta": "押上 → 舞濱｜全日園區",
+      "colorIndex": 1,
+      "rows": [
+        {
+          "id": "id_1i7u35n05jhi",
+          "time": "07:30–08:30",
+          "startTime": "07:30",
+          "endTime": "08:30",
+          "tag": "移動",
+          "title": "押上 → 舞濱",
+          "transport": "地鐵 / JR",
+          "note": "半藏門線 → 京葉線"
+        },
+        {
+          "id": "id_rgej6x4q5jhi",
+          "time": "09:00–21:00",
+          "startTime": "09:00",
+          "endTime": "21:00",
+          "tag": "景點",
+          "title": "東京迪士尼",
+          "transport": "",
+          "note": "All day 園區"
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_36cimygf5jhi",
+          "name": "東京迪士尼",
+          "emoji": "🏰",
+          "image": "https://static.gltjp.com/glt/data/directory/13000/12318/20211015_095832_47c595c6_w1920.webp",
+          "desc": "安排一整天在園區遊玩，從押上出發前往舞濱。",
+          "primaryText": "票券雲端",
+          "primaryUrl": "https://drive.google.com",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tokyo+Disneyland"
+        }
+      ]
+    },
+    {
+      "id": "id_dhikjyfv5jhi",
+      "number": 3,
+      "title": "Day 3（3/14 週六）淺草・隅田川・今戶神社・原宿",
+      "theme": "淺草・隅田川・今戶神社・原宿",
+      "month": "3",
+      "date": "14",
+      "weekday": "週六",
+      "meta": "仲見世 → 河岸散步 → 今戶神社 → 明治神宮 → 原宿晚餐",
+      "colorIndex": 2,
+      "rows": [
+        {
+          "id": "id_l5hk775w5jhi",
+          "time": "08:00–09:00",
+          "startTime": "08:00",
+          "endTime": "09:00",
+          "tag": "移動",
+          "title": "押上 → 淺草",
+          "transport": "步行 / 地鐵",
+          "note": ""
+        },
+        {
+          "id": "id_x2mvqnox5jhi",
+          "time": "09:00–11:30",
+          "startTime": "09:00",
+          "endTime": "11:30",
+          "tag": "景點",
+          "title": "隅田川河岸散步 → 今戶神社參拜",
+          "transport": "步行",
+          "note": "隨便走走"
+        },
+        {
+          "id": "id_v82izh2l5jhi",
+          "time": "13:00",
+          "startTime": "13:00",
+          "endTime": "",
+          "tag": "景點",
+          "title": "移動到明治神宮 → 原宿小鼠旗艦店",
+          "transport": "地鐵 / JR",
+          "note": "午後走拍照路線很舒服"
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_6bbsm6ty5jhi",
+          "name": "淺草・雷門",
+          "emoji": "🏮",
+          "image": "https://www.newamazing.com.tw/eweb_newamazing/japan/tokyo/images/asakusa/asakusa-01.jpg",
+          "desc": "早上人少超好拍。仲見世一路逛到淺草寺。",
+          "primaryText": "景點資訊",
+          "primaryUrl": "https://www.google.com/search?q=淺草+雷門",
+          "mapUrl": "https://maps.app.goo.gl/9ZP6orEDNE6V65E2A"
+        },
+        {
+          "id": "id_t7z32d4x5jhi",
+          "name": "今戶神社",
+          "emoji": "⛩️",
+          "image": "https://www.bring-you.info/imgs/2019/05/imado-jinja-shrine-12.jpg",
+          "desc": "隅田川散步後的參拜景點，作為上午散步終點站。",
+          "primaryText": "景點資訊",
+          "primaryUrl": "https://www.google.com/search?q=今戶神社",
+          "mapUrl": "https://maps.app.goo.gl/yNTjCU7U1vT8himv6"
+        },
+        {
+          "id": "id_0647texi5jhi",
+          "name": "明治神宮",
+          "emoji": "⛩️",
+          "image": "https://res.klook.com/images/fl_lossy.progressive,q_65/c_fill,w_1295,h_864/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/uajpzkl1audmpduvydmy/明治神宮＆澀谷全日小團遊.jpg",
+          "desc": "適合午後散步與拍照的東京經典神社。",
+          "primaryText": "景點資訊",
+          "primaryUrl": "https://www.google.com/search?q=明治神宮",
+          "mapUrl": "https://maps.app.goo.gl/CoQAKY5eGyRgVaVf7"
+        },
+        {
+          "id": "id_dozhb7dm5jhi",
+          "name": "にしむらゆうじ購買部本店",
+          "emoji": "💗",
+          "image": "https://myship.7-11.com.tw/i/cgdm/GM2503144408338/2503140508704477.jpg",
+          "desc": "小鼠集中營，安排在原宿路線一起逛。",
+          "primaryText": "店家資訊",
+          "primaryUrl": "https://www.google.com/search?q=にしむらゆうじ購買部本店",
+          "mapUrl": "https://maps.app.goo.gl/JVEH5XyozCkRxhV98"
+        }
+      ]
+    },
+    {
+      "id": "id_9bwrm9885jhi",
+      "number": 4,
+      "title": "Day 4（3/15 週日）哈利波特影城",
+      "theme": "哈利波特影城",
+      "month": "3",
+      "date": "15",
+      "weekday": "週日",
+      "meta": "押上 → 豐島園｜影城 12:00–17:00",
+      "colorIndex": 3,
+      "rows": [
+        {
+          "id": "id_dupk4nz05jhi",
+          "time": "10:30–11:30",
+          "startTime": "10:30",
+          "endTime": "11:30",
+          "tag": "移動",
+          "title": "押上 → 豐島園",
+          "transport": "地鐵",
+          "note": ""
+        },
+        {
+          "id": "id_citprcad5jhi",
+          "time": "12:00–17:00",
+          "startTime": "12:00",
+          "endTime": "17:00",
+          "tag": "景點",
+          "title": "哈利波特影城",
+          "transport": "步行",
+          "note": ""
+        },
+        {
+          "id": "id_pncmdb6j5jhi",
+          "time": "17:00–18:00",
+          "startTime": "17:00",
+          "endTime": "18:00",
+          "tag": "用餐",
+          "title": "A. 回押上 / B. 去池袋",
+          "transport": "地鐵",
+          "note": "看體力決定"
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_8vwr81yj5jhi",
+          "name": "哈利波特影城",
+          "emoji": "🪄",
+          "image": "https://static.gltjp.com/glt/data/article/21000/20324/20251104_155516_a3d06aad_w1920.webp",
+          "desc": "位於豐島園的哈利波特影城，安排 12:00–17:00 入場參觀。",
+          "primaryText": "票券雲端",
+          "primaryUrl": "https://drive.google.com",
+          "mapUrl": "https://maps.app.goo.gl/2X8j5wDexbivBUdN6"
+        },
+        {
+          "id": "id_4ncd8ggb5jhi",
+          "name": "池袋",
+          "emoji": "🛍️",
+          "image": "https://static.gltjp.com/glt/data/article/21000/20300/20230426_130939_b50da33f_w1920.webp",
+          "desc": "影城結束如果還有力氣，可以去池袋吃晚餐或逛街。",
+          "primaryText": "景點資訊",
+          "primaryUrl": "https://www.google.com/search?q=池袋",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ikebukuro+Station"
+        }
+      ]
+    },
+    {
+      "id": "id_ux0fazdf5jhi",
+      "number": 5,
+      "title": "Day 5（3/16 週一）築地・港區散步・teamLab Planets",
+      "theme": "築地・港區散步・teamLab Planets",
+      "month": "3",
+      "date": "16",
+      "weekday": "週一",
+      "meta": "築地早午餐 → 芝公園鐵塔外觀 → 豐洲 teamLab",
+      "colorIndex": 4,
+      "rows": [
+        {
+          "id": "id_uqdwo4sh5jhi",
+          "time": "08:00",
+          "startTime": "08:00",
+          "endTime": "",
+          "tag": "移動",
+          "title": "押上 → 築地",
+          "transport": "地鐵",
+          "note": "半藏門線 → 日比谷線"
+        },
+        {
+          "id": "id_1rccysn25jhi",
+          "time": "09:00–10:30",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "tag": "用餐",
+          "title": "築地市場早午餐",
+          "transport": "步行",
+          "note": ""
+        },
+        {
+          "id": "id_v8b7y0pr5jhi",
+          "time": "10:30–11:30",
+          "startTime": "10:30",
+          "endTime": "11:30",
+          "tag": "移動",
+          "title": "築地 → 芝公園",
+          "transport": "地鐵",
+          "note": ""
+        },
+        {
+          "id": "id_6tydx8kd5jhi",
+          "time": "11:30–13:30",
+          "startTime": "11:30",
+          "endTime": "13:30",
+          "tag": "景點",
+          "title": "芝公園＋東京鐵塔外觀",
+          "transport": "步行",
+          "note": "不上塔"
+        },
+        {
+          "id": "id_sni3mecp5jhi",
+          "time": "13:30–14:30",
+          "startTime": "13:30",
+          "endTime": "14:30",
+          "tag": "移動",
+          "title": "芝公園 → 豐洲",
+          "transport": "地鐵",
+          "note": ""
+        },
+        {
+          "id": "id_ms5iz2q25jhi",
+          "time": "15:00–17:30",
+          "startTime": "15:00",
+          "endTime": "17:30",
+          "tag": "景點",
+          "title": "teamLab Planets（預約時段）",
+          "transport": "步行",
+          "note": ""
+        },
+        {
+          "id": "id_v74ise4t5jhi",
+          "time": "18:00",
+          "startTime": "18:00",
+          "endTime": "",
+          "tag": "用餐",
+          "title": "A. 回押上 Solamachi / B. 澀谷",
+          "transport": "地鐵",
+          "note": ""
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_tyc3va6u5jhi",
+          "name": "築地市場",
+          "emoji": "🍣",
+          "image": "https://d1grca2t3zpuug.cloudfront.net/2025/10/2025tsukijimarket1-860x500-1759582599.webp",
+          "desc": "早午餐＋邊走邊吃很適合。",
+          "primaryText": "店家資訊",
+          "primaryUrl": "https://www.google.com/search?q=築地市場+美食",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tsukiji+Outer+Market"
+        },
+        {
+          "id": "id_iessfsjb5jhi",
+          "name": "芝公園・東京鐵塔",
+          "emoji": "🗼",
+          "image": "https://static.gltjp.com/glt/data/article/13000/12052/20191110_220429_a19d59a4_w1920.webp",
+          "desc": "走拍路線很美：芝公園綠地＋鐵塔外觀。",
+          "primaryText": "景點資訊",
+          "primaryUrl": "https://www.google.com/search?q=芝公園+東京鐵塔",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shiba+Park+Tokyo+Tower"
+        },
+        {
+          "id": "id_csweb7sa5jhi",
+          "name": "teamLab Planets",
+          "emoji": "🎨",
+          "image": "https://assets.team-lab.com/b5EBo9Uo-OK6SM09ZTkEZQ/WEFZVD8F8CsVTWYVnwxbFB/width=3840,quality=100",
+          "desc": "安排在豐洲的沉浸式展覽，預約時段為 15:00–17:30。",
+          "primaryText": "票券雲端",
+          "primaryUrl": "https://drive.google.com",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=teamLab+Planets+TOKYO"
+        }
+      ]
+    },
+    {
+      "id": "id_tgde5z325jhi",
+      "number": 6,
+      "title": "Day 6（3/17 週二）押上 → 成田 → 台北",
+      "theme": "返程",
+      "month": "3",
+      "date": "17",
+      "weekday": "週二",
+      "meta": "退房 → 機場 → 回家",
+      "colorIndex": 5,
+      "rows": [
+        {
+          "id": "id_fr6l3e8h5jhi",
+          "time": "09:30–10:30",
+          "startTime": "09:30",
+          "endTime": "10:30",
+          "tag": "移動",
+          "title": "退房 → 成田機場",
+          "transport": "Skyliner / Access 特急",
+          "note": "預留充足時間"
+        },
+        {
+          "id": "id_jjc27vth5jhj",
+          "time": "13:45–16:50",
+          "startTime": "13:45",
+          "endTime": "16:50",
+          "tag": "航班",
+          "title": "星宇航空 成田 → 桃園",
+          "transport": "飛機",
+          "note": "回程"
+        }
+      ],
+      "spots": [
+        {
+          "id": "id_qwovd9s25jhj",
+          "name": "成田機場",
+          "emoji": "✈️",
+          "image": "",
+          "desc": "退房後從押上前往成田機場，搭乘星宇航空返回桃園。",
+          "primaryText": "機場資訊",
+          "primaryUrl": "https://www.google.com/search?q=成田機場",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=Narita+International+Airport"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    const STORAGE_KEY = "aiTripEditorDemo.v3.default";
+    const THEME_KEY = "aiTripEditorDemo.theme";
+
+    const COLOR_PALETTE = [
+      ["#7c3aed", "#ec4899"],
+      ["#2563eb", "#06b6d4"],
+      ["#16a34a", "#22c55e"],
+      ["#f59e0b", "#fb7185"],
+      ["#db2777", "#8b5cf6"],
+      ["#334155", "#64748b"],
+      ["#ef4444", "#f97316"],
+      ["#0f766e", "#14b8a6"],
+      ["#4338ca", "#38bdf8"],
+      ["#a21caf", "#f472b6"],
+      ["#65a30d", "#84cc16"],
+      ["#7c2d12", "#ea580c"]
+    ];
+
+    const defaultTrip = () => ({
+      title: "我的旅行行程",
+      subtitle: "可自行編輯 Day、行程表與景點卡，也可貼上 AI 產生的 JSON 行程。",
+      info: {
+        stay: "",
+        outbound: "",
+        inbound: "",
+        links: []
+      },
+      days: [
+        createBlankDay(1),
+        createBlankDay(2),
+        createBlankDay(3)
+      ]
+    });
+
+    let tripData = loadTrip();
+    let isEdit = false;
+    let modalSubmit = null;
+    let toastTimer = null;
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    function uid(){
+      return "id_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function cleanUrlText(value){
+      let text = String(value || "").trim();
+      if(!text) return "";
+
+      /*
+        修正 AI 偶爾產生的 Markdown 連結：
+        [https://example.com](https://example.com) 或 [文字](https://example.com)
+        這裡一律抽出純 URL，避免 href 變成含中括號的壞連結。
+      */
+      const markdownMatch = text.match(/^\s*\[([^\]]+)\]\(([^)]+)\)\s*$/);
+      if(markdownMatch){
+        const labelPart = markdownMatch[1].trim();
+        const urlPart = markdownMatch[2].trim();
+        text = /^https?:\/\//i.test(labelPart) ? labelPart : urlPart;
+      }
+
+      const firstUrlMatch = text.match(/https?:\/\/[^\s\]\)"'<>]+/i);
+      if(firstUrlMatch){
+        return firstUrlMatch[0].replace(/[，。,.)）]+$/g, "");
+      }
+
+      return text.replace(/^\[+|\]+$/g, "").trim();
+    }
+
+    function normalizeUrl(url, fallbackUrl = ""){
+      const text = cleanUrlText(url);
+      const fallback = cleanUrlText(fallbackUrl);
+      return text || fallback || "#";
+    }
+
+    function googleSearchUrl(query){
+      const text = String(query || "").trim();
+      return text ? `https://www.google.com/search?q=${encodeURIComponent(text)}` : "";
+    }
+
+    function googleMapSearchUrl(query){
+      const text = String(query || "").trim();
+      return text ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(text)}` : "";
+    }
+
+    function pad2(value){
+      return String(value).padStart(2, "0");
+    }
+
+    function splitTimeRange(value){
+      const text = String(value || "").trim().replace("~", "-").replace("–", "-").replace("—", "-");
+      const match = text.match(/(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/);
+      return {
+        startTime: match ? match[1].padStart(5, "0") : "",
+        endTime: match ? match[2].padStart(5, "0") : ""
+      };
+    }
+
+    function splitFlightInfo(value){
+      const text = String(value || "").trim();
+      const time = splitTimeRange(text);
+      const dateMatch = text.match(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\(?\s*(週[一二三四五六日天]|星期[一二三四五六日天]|[一二三四五六日天])\s*\)?)?/);
+      const textWithoutDateTime = text
+        .replace(/\d{1,2}\s*\/\s*\d{1,2}(?:\s*\(?\s*(?:週[一二三四五六日天]|星期[一二三四五六日天]|[一二三四五六日天])\s*\)?)?/, "")
+        .replace(/\d{1,2}:\d{2}\s*[–—\-~]\s*\d{1,2}:\d{2}/, "")
+        .replace(/[｜|]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      return {
+        month: dateMatch ? String(Number(dateMatch[1])) : "",
+        date: dateMatch ? String(Number(dateMatch[2])) : "",
+        weekday: dateMatch && dateMatch[3] ? normalizeWeekday(dateMatch[3]) : "",
+        startTime: time.startTime,
+        endTime: time.endTime,
+        text: textWithoutDateTime
+      };
+    }
+
+    function normalizeWeekday(value){
+      const text = String(value || "").replace("星期", "週").trim();
+      const map = { "一":"週一", "二":"週二", "三":"週三", "四":"週四", "五":"週五", "六":"週六", "日":"週日", "天":"週日" };
+      return map[text] || text;
+    }
+
+    function splitDayTitle(value, fallbackNumber){
+      const text = String(value || "").trim();
+      const dateMatch = text.match(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\(?\s*(週[一二三四五六日天]|星期[一二三四五六日天]|[一二三四五六日天])\s*\)?)?/);
+      let theme = text
+        .replace(/^Day\s*\d+\s*/i, "")
+        .replace(/[（(]\s*\d{1,2}\s*\/\s*\d{1,2}[^）)]*[）)]/, "")
+        .replace(/^[｜|・\-—–\s]+/, "")
+        .trim();
+      if(!theme || /^Day\s*\d+$/i.test(text)) theme = "";
+      return {
+        theme,
+        month: dateMatch ? String(Number(dateMatch[1])) : "",
+        date: dateMatch ? String(Number(dateMatch[2])) : "",
+        weekday: dateMatch && dateMatch[3] ? normalizeWeekday(dateMatch[3]) : ""
+      };
+    }
+
+    function formatTimeRange(startTime, endTime, fallback = ""){
+      const start = String(startTime || "").trim();
+      const end = String(endTime || "").trim();
+      if(start && end) return `${start}–${end}`;
+      if(start) return start;
+      if(end) return end;
+      return fallback;
+    }
+
+    function formatFlightInfo(info, type){
+      const prefix = type === "outbound" ? "outbound" : "inbound";
+      const month = info?.[`${prefix}Month`] || "";
+      const date = info?.[`${prefix}Date`] || "";
+      const weekday = info?.[`${prefix}Weekday`] || "";
+      const time = formatTimeRange(info?.[`${prefix}StartTime`], info?.[`${prefix}EndTime`], "");
+      const text = info?.[`${prefix}Text`] || "";
+      const dateText = month && date ? `${month}/${date}${weekday ? `(${weekday.replace("週", "")})` : ""}` : "";
+      const parts = [dateText, time, text].filter(Boolean);
+      return parts.join(" ") || info?.[prefix] || "";
+    }
+
+    function displayDayTitle(day, index){
+      const dayNo = index + 1;
+      const month = day.month || "";
+      const date = day.date || "";
+      const weekday = day.weekday || "";
+      const theme = day.theme || "";
+      if(month || date || weekday || theme){
+        const dateText = month && date ? `（${month}/${date}${weekday ? ` ${weekday}` : ""}）` : "";
+        return `Day ${dayNo}${dateText}${theme ? ` ${theme}` : ""}`;
+      }
+      return day.title || `Day ${dayNo}`;
+    }
+
+    function optionHtml(value, label, current){
+      return `<option value="${escapeHtml(value)}" ${String(value) === String(current || "") ? "selected" : ""}>${escapeHtml(label)}</option>`;
+    }
+
+    function monthOptions(current){
+      return optionHtml("", "月份", current) + Array.from({ length: 12 }, (_, i) => optionHtml(String(i + 1), `${i + 1}月`, current)).join("");
+    }
+
+    function dateOptions(current){
+      return optionHtml("", "日期", current) + Array.from({ length: 31 }, (_, i) => optionHtml(String(i + 1), `${i + 1}日`, current)).join("");
+    }
+
+    function weekdayOptions(current){
+      return optionHtml("", "星期", current) + ["週一", "週二", "週三", "週四", "週五", "週六", "週日"].map(day => optionHtml(day, day, current)).join("");
+    }
+
+    function timeOptions(current){
+      const items = [optionHtml("", "時間", current)];
+      for(let hour = 0; hour < 24; hour++){
+        for(let minute of [0, 15, 30, 45]){
+          const value = `${pad2(hour)}:${pad2(minute)}`;
+          items.push(optionHtml(value, value, current));
+        }
+      }
+      return items.join("");
+    }
+
+    function createBlankDay(number){
+      return {
+        id: uid(),
+        number,
+        title: `Day ${number}`,
+        theme: "",
+        month: "",
+        date: "",
+        weekday: "",
+        meta: "",
+        colorIndex: number - 1,
+        rows: [],
+        spots: []
+      };
+    }
+
+    function nextColorIndex(){
+      const used = new Set((tripData.days || []).map(day => Number(day.colorIndex)).filter(n => Number.isFinite(n)));
+      for(let i = 0; i < COLOR_PALETTE.length; i++){
+        if(!used.has(i)) return i;
+      }
+      return COLOR_PALETTE.length + used.size;
+    }
+
+    function colorPair(colorIndex){
+      if(COLOR_PALETTE[colorIndex]) return COLOR_PALETTE[colorIndex];
+      const hue = (colorIndex * 137.508) % 360;
+      return [`hsl(${hue} 72% 45%)`, `hsl(${(hue + 48) % 360} 78% 56%)`];
+    }
+
+    function renumberDays(){
+      tripData.days.forEach((day, index) => {
+        day.number = index + 1;
+        const dateText = day.month && day.date ? `（${day.month}/${day.date}${day.weekday ? ` ${day.weekday}` : ""}）` : "";
+        day.title = `Day ${index + 1}${dateText}${day.theme ? ` ${day.theme}` : ""}`;
+      });
+    }
+
+    function getEmbeddedTrip(){
+      const el = document.getElementById("trip-data-json");
+      if(!el) return null;
+      const raw = el.textContent.trim();
+      if(!raw) return null;
+      try{
+        return JSON.parse(raw);
+      }catch(error){
+        console.warn("Embedded trip JSON parse failed", error);
+        return null;
+      }
+    }
+
+    function loadTrip(){
+      try{
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if(saved) return normalizeTrip(JSON.parse(saved));
+        return normalizeTrip(getEmbeddedTrip() || defaultTrip());
+      }catch(error){
+        console.warn(error);
+        return normalizeTrip(getEmbeddedTrip() || defaultTrip());
+      }
+    }
+
+    function saveTrip(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tripData));
+    }
+
+    function normalizeTrip(input){
+      const base = defaultTrip();
+      const data = input && typeof input === "object" ? input : {};
+      const outboundParts = splitFlightInfo(data.info?.outbound || "");
+      const inboundParts = splitFlightInfo(data.info?.inbound || "");
+      const normalized = {
+        title: String(data.title || base.title),
+        subtitle: String(data.subtitle || base.subtitle),
+        info: {
+          stay: String(data.info?.stay || ""),
+          outbound: String(data.info?.outbound || ""),
+          inbound: String(data.info?.inbound || ""),
+          outboundMonth: String(data.info?.outboundMonth || outboundParts.month || ""),
+          outboundDate: String(data.info?.outboundDate || outboundParts.date || ""),
+          outboundWeekday: String(data.info?.outboundWeekday || outboundParts.weekday || ""),
+          outboundStartTime: String(data.info?.outboundStartTime || outboundParts.startTime || ""),
+          outboundEndTime: String(data.info?.outboundEndTime || outboundParts.endTime || ""),
+          outboundText: String(data.info?.outboundText || outboundParts.text || ""),
+          inboundMonth: String(data.info?.inboundMonth || inboundParts.month || ""),
+          inboundDate: String(data.info?.inboundDate || inboundParts.date || ""),
+          inboundWeekday: String(data.info?.inboundWeekday || inboundParts.weekday || ""),
+          inboundStartTime: String(data.info?.inboundStartTime || inboundParts.startTime || ""),
+          inboundEndTime: String(data.info?.inboundEndTime || inboundParts.endTime || ""),
+          inboundText: String(data.info?.inboundText || inboundParts.text || ""),
+          links: Array.isArray(data.info?.links) ? data.info.links.map(link => ({
+            id: link.id || uid(),
+            label: String(link.label || ""),
+            url: cleanUrlText(link.url || "")
+          })).filter(link => link.label || link.url) : []
+        },
+        days: Array.isArray(data.days) && data.days.length ? data.days.map((day, index) => {
+          const parsedDay = splitDayTitle(day.title || `Day ${index + 1}`, index + 1);
+          return {
+            id: day.id || uid(),
+            number: index + 1,
+            title: String(day.title || `Day ${index + 1}`),
+            theme: String(day.theme || parsedDay.theme || ""),
+            month: String(day.month || parsedDay.month || ""),
+            date: String(day.date || parsedDay.date || ""),
+            weekday: String(day.weekday || parsedDay.weekday || ""),
+            meta: String(day.meta || ""),
+            colorIndex: Number.isFinite(Number(day.colorIndex)) ? Number(day.colorIndex) : index,
+            rows: Array.isArray(day.rows) ? day.rows.map(row => {
+              const parsedTime = splitTimeRange(row.time || "");
+              const startTime = String(row.startTime || parsedTime.startTime || "");
+              const endTime = String(row.endTime || parsedTime.endTime || "");
+              return {
+                id: row.id || uid(),
+                time: String(row.time || formatTimeRange(startTime, endTime, "")),
+                startTime,
+                endTime,
+                tag: String(row.tag || ""),
+                title: String(row.title || row.content || ""),
+                transport: String(row.transport || ""),
+                note: String(row.note || "")
+              };
+            }) : [],
+            spots: Array.isArray(day.spots) ? day.spots.map(spot => ({
+              id: spot.id || uid(),
+              name: String(spot.name || ""),
+              emoji: String(spot.emoji || "📍"),
+              image: cleanUrlText(spot.image || ""),
+              desc: String(spot.desc || ""),
+              primaryText: String(spot.primaryText || ""),
+              primaryUrl: cleanUrlText(spot.primaryUrl || ""),
+              mapUrl: cleanUrlText(spot.mapUrl || "")
+            })) : []
+          };
+        }) : base.days
+      };
+      ensureUniqueColors(normalized.days);
+      return normalized;
+    }
+
+    function ensureUniqueColors(days){
+      const used = new Set();
+      days.forEach((day, index) => {
+        let colorIndex = Number(day.colorIndex);
+        if(!Number.isFinite(colorIndex) || used.has(colorIndex)){
+          colorIndex = 0;
+          while(used.has(colorIndex)) colorIndex++;
+        }
+        day.colorIndex = colorIndex;
+        used.add(colorIndex);
+        day.number = index + 1;
+      });
+    }
+
+    function render(){
+      ensureUniqueColors(tripData.days || []);
+      renderThemeState();
+      renderHeader();
+      renderPills();
+      renderDays();
+      document.body.classList.toggle("is-edit", isEdit);
+      $("#editToggle").classList.toggle("is-active", isEdit);
+      $("#editState").textContent = isEdit ? "ON" : "OFF";
+    }
+
+    function renderThemeState(){
+      const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      $("#themeState").textContent = theme === "dark" ? "Dark" : "Light";
+    }
+
+    function renderHeader(){
+      $("#tripTitle").textContent = tripData.title || "我的旅行行程";
+      $("#tripSub").textContent = tripData.subtitle || "";
+      document.title = `${tripData.title || "我的旅行行程"}｜可編輯版`;
+    }
+
+    function renderPills(){
+      const info = tripData.info || {};
+      const pillbar = $("#pillbar");
+      const pills = [];
+      pills.push(`<div class="pill ${info.stay ? "" : "empty"}">📍 住宿 <b>${escapeHtml(info.stay || "未設定")}</b></div>`);
+      const outboundText = formatFlightInfo(info, "outbound");
+      const inboundText = formatFlightInfo(info, "inbound");
+      pills.push(`<div class="pill ${outboundText ? "" : "empty"}">✈️ 去程 <b>${escapeHtml(outboundText || "未設定")}</b></div>`);
+      pills.push(`<div class="pill ${inboundText ? "" : "empty"}">✈️ 回程 <b>${escapeHtml(inboundText || "未設定")}</b></div>`);
+      (info.links || []).forEach(link => {
+        if(!link.label && !link.url) return;
+        pills.push(`<a class="pill" href="${escapeHtml(normalizeUrl(link.url))}" target="_blank" rel="noopener">🔗 <b>${escapeHtml(link.label || "自訂連結")}</b></a>`);
+      });
+      pillbar.innerHTML = pills.join("");
+    }
+
+    function renderDays(){
+      const panel = $("#dayPanel");
+      if(!tripData.days.length){
+        panel.innerHTML = `<div class="emptyState" style="margin:14px;">目前沒有 Day。開啟編輯模式後，可從標題旁新增 Day。</div>`;
+        return;
+      }
+      panel.innerHTML = tripData.days.map((day, dayIndex) => renderDay(day, dayIndex)).join("");
+    }
+
+    function renderDay(day, dayIndex){
+      const [c1, c2] = colorPair(day.colorIndex);
+      const rows = day.rows || [];
+      const spots = day.spots || [];
+      return `
+        <details ${dayIndex === 0 ? "open" : ""} style="--c1:${c1}; --c2:${c2};" data-day-id="${escapeHtml(day.id)}">
+          <summary>
+            <div class="sumL">
+              <div class="badge"><span>D${dayIndex + 1}</span></div>
+              <div class="sumText">
+                <div class="day">${escapeHtml(displayDayTitle(day, dayIndex))}</div>
+                <div class="meta">${escapeHtml(day.meta || "尚未填寫摘要")}</div>
+              </div>
+            </div>
+            <div class="summaryActions">
+              <button class="miniBtn primary editOnly" type="button" data-action="edit-day" data-day-id="${escapeHtml(day.id)}">編輯</button>
+              <button class="miniBtn danger editOnly" type="button" data-action="delete-day" data-day-id="${escapeHtml(day.id)}">刪除</button>
+              <div class="chev">▼</div>
+            </div>
+          </summary>
+          <div class="content">
+            <div class="tableActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-row" data-day-id="${escapeHtml(day.id)}">＋ 新增行程</button>
+            </div>
+            ${rows.length ? renderMobileRows(day, rows) + renderTable(day, rows) : `<div class="emptyState">尚未新增行程。開啟編輯模式後可新增行程列。</div>`}
+
+            <div class="sectionTitle">
+              <div><h3>景點卡牌</h3></div>
+            </div>
+            <div class="spotActions editOnlyBlock">
+              <button class="miniBtn primary" type="button" data-action="add-spot" data-day-id="${escapeHtml(day.id)}">＋ 新增景點卡</button>
+            </div>
+            ${spots.length ? `<div class="grid">${spots.map(spot => renderSpot(day, spot)).join("")}</div>` : `<div class="emptyState">尚未新增景點卡。開啟編輯模式後可新增景點。</div>`}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderMobileRows(day, rows){
+      return `<div class="mSchedule">${rows.map(row => `
+        <div class="rowCard">
+          <div class="rowTop">
+            <div class="t">${escapeHtml(formatTimeRange(row.startTime, row.endTime, row.time || "時間未定"))}</div>
+            <div class="tag">${escapeHtml(row.tag || "行程")}</div>
+          </div>
+          <div class="rowBody">
+            <div class="rowLine"><span class="k">內容</span><b>${escapeHtml(row.title || "未命名行程")}</b></div>
+            <div class="rowLine"><span class="k">交通</span>${escapeHtml(row.transport || "—")}</div>
+            <div class="rowLine"><span class="k">備註</span>${escapeHtml(row.note || "—")}</div>
+            <div class="mobileActions">
+              <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="${escapeHtml(day.id)}" data-row-id="${escapeHtml(row.id)}">編輯</button>
+              <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="${escapeHtml(day.id)}" data-row-id="${escapeHtml(row.id)}">刪除</button>
+            </div>
+          </div>
+        </div>
+      `).join("")}</div>`;
+    }
+
+    function renderTable(day, rows){
+      return `
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="nowrap">時間</th>
+              <th>活動內容</th>
+              <th class="nowrap">交通方式</th>
+              <th>備註</th>
+              <th class="nowrap editOnly">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => `
+              <tr>
+                <td class="time">${escapeHtml(formatTimeRange(row.startTime, row.endTime, row.time || "時間未定"))}</td>
+                <td>${escapeHtml(row.title || "未命名行程")}</td>
+                <td class="note">${escapeHtml(row.transport || "—")}</td>
+                <td class="note">${escapeHtml(row.note || "—")}</td>
+                <td class="tdActions editOnly">
+                  <button class="miniBtn primary" type="button" data-action="edit-row" data-day-id="${escapeHtml(day.id)}" data-row-id="${escapeHtml(row.id)}">編輯</button>
+                  <button class="miniBtn danger" type="button" data-action="delete-row" data-day-id="${escapeHtml(day.id)}" data-row-id="${escapeHtml(row.id)}">刪除</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderSpot(day, spot){
+      const spotName = spot.name || "景點";
+      const primaryFallbackUrl = googleSearchUrl(spotName);
+      const mapFallbackUrl = googleMapSearchUrl(spotName);
+      const primaryHref = normalizeUrl(spot.primaryUrl, primaryFallbackUrl);
+      const mapHref = normalizeUrl(spot.mapUrl, mapFallbackUrl);
+      const hasPrimary = Boolean(spot.primaryText || spot.primaryUrl || spot.name);
+      const hasMap = Boolean(spot.mapUrl || spot.name);
+      const fallback = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='450'><defs><linearGradient id='g' x1='0' x2='1'><stop stop-color='#e9d5ff'/><stop offset='1' stop-color='#fbcfe8'/></linearGradient></defs><rect width='900' height='450' fill='url(#g)'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='34' fill='#334155'>No Image</text></svg>`);
+      return `
+        <article class="spot">
+          <div class="spotEditActions">
+            <button class="miniBtn primary" type="button" data-action="edit-spot" data-day-id="${escapeHtml(day.id)}" data-spot-id="${escapeHtml(spot.id)}">編輯</button>
+            <button class="miniBtn danger" type="button" data-action="delete-spot" data-day-id="${escapeHtml(day.id)}" data-spot-id="${escapeHtml(spot.id)}">刪除</button>
+          </div>
+          <div class="thumb">
+            <img src="${escapeHtml(spot.image || fallback)}" alt="${escapeHtml(spot.name || "景點")}" onerror="this.src='${fallback}'">
+            <div class="label">${escapeHtml(spot.emoji || "📍")} ${escapeHtml(spot.name || "未命名景點")}</div>
+          </div>
+          <div class="spotBody">
+            <p class="desc">${escapeHtml(spot.desc || "")}</p>
+            <div class="btnRow" style="grid-template-columns:${hasPrimary && hasMap ? "1fr 1fr" : "1fr"};">
+              ${hasPrimary ? `<a class="btn primary" href="${escapeHtml(primaryHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(spot.primaryText || "Google 搜尋")}</a>` : ""}
+              ${hasMap ? `<a class="btn" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">Google Map</a>` : ""}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function findDay(dayId){
+      return tripData.days.find(day => day.id === dayId);
+    }
+
+    function openModal(title, bodyHtml, footerHtml, onSubmit){
+      $("#modalTitle").textContent = title;
+      $("#modalBody").innerHTML = bodyHtml;
+      $("#modalFooter").innerHTML = footerHtml;
+      modalSubmit = onSubmit;
+      $("#modalOverlay").classList.add("is-open");
+      $("#modalOverlay").setAttribute("aria-hidden", "false");
+      document.documentElement.classList.add("is-lock");
+      setTimeout(() => {
+        const firstInput = $("input, textarea, select", $("#modalBody"));
+        if(firstInput) firstInput.focus();
+      }, 30);
+    }
+
+    function closeModal(){
+      $("#modalOverlay").classList.remove("is-open");
+      $("#modalOverlay").setAttribute("aria-hidden", "true");
+      document.documentElement.classList.remove("is-lock");
+      $("#modalForm").reset();
+      modalSubmit = null;
+    }
+
+    function footerButtons(saveText = "儲存"){
+      return `<button class="ghostBtn" type="button" data-modal-cancel>取消</button><button class="solidBtn" type="submit">${saveText}</button>`;
+    }
+
+    function formValue(name){
+      const field = $(`[name="${name}"]`, $("#modalForm"));
+      return field ? field.value.trim() : "";
+    }
+
+    function showToast(text){
+      const toast = $("#toast");
+      toast.textContent = text;
+      toast.classList.add("is-show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("is-show"), 1900);
+    }
+
+    function openInfoModal(){
+      const info = tripData.info || { links: [] };
+      const links = Array.isArray(info.links) ? info.links : [];
+      openModal("編輯標題 / 上方資訊", `
+        <div class="formGrid two">
+          <div class="field"><label>頁面主標題</label><input name="title" value="${escapeHtml(tripData.title || "")}" placeholder="例如：東京自由行｜行程一覽"></div>
+          <div class="field"><label>副標 / 說明文字</label><input name="subtitle" value="${escapeHtml(tripData.subtitle || "")}" placeholder="例如：6天5夜・押上住宿"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>住宿</label><input name="stay" value="${escapeHtml(info.stay || "")}" placeholder="例如：押上 / 新宿 / 飯店名稱"></div>
+        </div>
+        <div style="height:16px"></div>
+        <div class="formGrid two">
+          <div class="field">
+            <label>去程日期</label>
+            <div class="dateSelectGroup">
+              <select name="outboundMonth">${monthOptions(info.outboundMonth)}</select>
+              <select name="outboundDate">${dateOptions(info.outboundDate)}</select>
+              <select name="outboundWeekday">${weekdayOptions(info.outboundWeekday)}</select>
+            </div>
+          </div>
+          <div class="field">
+            <label>去程時間</label>
+            <div class="timeSelectGroup">
+              <select name="outboundStartTime">${timeOptions(info.outboundStartTime)}</select>
+              <span class="selectDash">-</span>
+              <select name="outboundEndTime">${timeOptions(info.outboundEndTime)}</select>
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;"><label>去程航班 / 交通說明</label><input name="outboundText" value="${escapeHtml(info.outboundText || "")}" placeholder="例如：長榮航空 桃園 → 成田"></div>
+          <div class="field">
+            <label>回程日期</label>
+            <div class="dateSelectGroup">
+              <select name="inboundMonth">${monthOptions(info.inboundMonth)}</select>
+              <select name="inboundDate">${dateOptions(info.inboundDate)}</select>
+              <select name="inboundWeekday">${weekdayOptions(info.inboundWeekday)}</select>
+            </div>
+          </div>
+          <div class="field">
+            <label>回程時間</label>
+            <div class="timeSelectGroup">
+              <select name="inboundStartTime">${timeOptions(info.inboundStartTime)}</select>
+              <span class="selectDash">-</span>
+              <select name="inboundEndTime">${timeOptions(info.inboundEndTime)}</select>
+            </div>
+          </div>
+          <div class="field" style="grid-column:1 / -1;"><label>回程航班 / 交通說明</label><input name="inboundText" value="${escapeHtml(info.inboundText || "")}" placeholder="例如：星宇航空 成田 → 桃園"></div>
+        </div>
+        <div style="height:16px"></div>
+        <div class="field">
+          <label>自訂連結按鈕</label>
+          <div class="linkList" id="linkList">
+            ${links.map(link => linkItemHtml(link.label, link.url)).join("") || linkItemHtml("", "")}
+          </div>
+          <button class="miniBtn primary" style="width:max-content; margin-top:10px;" type="button" id="addLinkField">＋ 新增連結按鈕</button>
+        </div>
+      `, footerButtons(), () => {
+        tripData.title = formValue("title") || "我的旅行行程";
+        tripData.subtitle = formValue("subtitle");
+        const outbound = [
+          formValue("outboundMonth") && formValue("outboundDate") ? `${formValue("outboundMonth")}/${formValue("outboundDate")}${formValue("outboundWeekday") ? `(${formValue("outboundWeekday").replace("週", "")})` : ""}` : "",
+          formatTimeRange(formValue("outboundStartTime"), formValue("outboundEndTime"), ""),
+          formValue("outboundText")
+        ].filter(Boolean).join(" ");
+        const inbound = [
+          formValue("inboundMonth") && formValue("inboundDate") ? `${formValue("inboundMonth")}/${formValue("inboundDate")}${formValue("inboundWeekday") ? `(${formValue("inboundWeekday").replace("週", "")})` : ""}` : "",
+          formatTimeRange(formValue("inboundStartTime"), formValue("inboundEndTime"), ""),
+          formValue("inboundText")
+        ].filter(Boolean).join(" ");
+        tripData.info = {
+          stay: formValue("stay"),
+          outbound,
+          inbound,
+          outboundMonth: formValue("outboundMonth"),
+          outboundDate: formValue("outboundDate"),
+          outboundWeekday: formValue("outboundWeekday"),
+          outboundStartTime: formValue("outboundStartTime"),
+          outboundEndTime: formValue("outboundEndTime"),
+          outboundText: formValue("outboundText"),
+          inboundMonth: formValue("inboundMonth"),
+          inboundDate: formValue("inboundDate"),
+          inboundWeekday: formValue("inboundWeekday"),
+          inboundStartTime: formValue("inboundStartTime"),
+          inboundEndTime: formValue("inboundEndTime"),
+          inboundText: formValue("inboundText"),
+          links: $$(".linkItem", $("#linkList")).map(item => ({
+            id: uid(),
+            label: $("[data-link-label]", item).value.trim(),
+            url: cleanUrlText($("[data-link-url]", item).value.trim())
+          })).filter(link => link.label || link.url)
+        };
+        saveTrip();
+        render();
+        closeModal();
+        showToast("已更新上方資訊");
+      });
+    }
+
+    function linkItemHtml(label = "", url = ""){
+      return `
+        <div class="linkItem">
+          <div class="field"><label>按鈕名稱</label><input data-link-label value="${escapeHtml(label)}" placeholder="例如：入境登記"></div>
+          <div class="field"><label>連結 URL</label><input data-link-url value="${escapeHtml(url)}" placeholder="https://..."></div>
+          <button class="miniBtn danger" type="button" data-remove-link>刪除</button>
+        </div>
+      `;
+    }
+
+    function openDayModal(dayId = null){
+      const day = dayId ? findDay(dayId) : null;
+      const isNew = !day;
+      const nextNumber = tripData.days.length + 1;
+      openModal(isNew ? "新增 Day" : "編輯 Day", `
+        <div class="formGrid two">
+          <div class="field">
+            <label>日期</label>
+            <div class="dateSelectGroup">
+              <select name="month">${monthOptions(day?.month || "")}</select>
+              <select name="date">${dateOptions(day?.date || "")}</select>
+              <select name="weekday">${weekdayOptions(day?.weekday || "")}</select>
+            </div>
+          </div>
+          <div class="field"><label>Day 主題</label><input name="theme" value="${escapeHtml(day?.theme || "")}" placeholder="例如：抵達東京・晴空塔"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>摘要小字</label><input name="meta" value="${escapeHtml(day?.meta || "")}" placeholder="例如：機場 → 飯店 → 晴空塔"></div>
+          <div class="helpBox" style="grid-column:1 / -1;">Day 編號與色系會由系統自動處理；日期請用下拉選單選擇，避免格式不一致。</div>
+        </div>
+      `, footerButtons(isNew ? "新增" : "儲存"), () => {
+        const number = isNew ? nextNumber : day.number;
+        const nextDayTitle = `Day ${number}${formValue("month") && formValue("date") ? `（${formValue("month")}/${formValue("date")}${formValue("weekday") ? ` ${formValue("weekday")}` : ""}）` : ""}${formValue("theme") ? ` ${formValue("theme")}` : ""}`;
+        if(isNew){
+          tripData.days.push({
+            id: uid(),
+            number,
+            title: nextDayTitle,
+            theme: formValue("theme"),
+            month: formValue("month"),
+            date: formValue("date"),
+            weekday: formValue("weekday"),
+            meta: formValue("meta"),
+            colorIndex: nextColorIndex(),
+            rows: [],
+            spots: []
+          });
+        }else{
+          day.title = nextDayTitle;
+          day.theme = formValue("theme");
+          day.month = formValue("month");
+          day.date = formValue("date");
+          day.weekday = formValue("weekday");
+          day.meta = formValue("meta");
+        }
+        renumberDays();
+        saveTrip();
+        render();
+        closeModal();
+        showToast(isNew ? "已新增 Day" : "已更新 Day");
+      });
+    }
+
+    function openRowModal(dayId, rowId = null){
+      const day = findDay(dayId);
+      if(!day) return;
+      const row = rowId ? day.rows.find(item => item.id === rowId) : null;
+      const isNew = !row;
+      const timeParts = row ? splitTimeRange(row.time || "") : { startTime: "", endTime: "" };
+      const startTime = row?.startTime || timeParts.startTime || "";
+      const endTime = row?.endTime || timeParts.endTime || "";
+      openModal(isNew ? "新增行程" : "編輯行程", `
+        <div class="formGrid two">
+          <div class="field" style="grid-column:1 / -1;">
+            <label>時間</label>
+            <div class="timeSelectGroup">
+              <select name="startTime">${timeOptions(startTime)}</select>
+              <span class="selectDash">-</span>
+              <select name="endTime">${timeOptions(endTime)}</select>
+            </div>
+          </div>
+          <div class="field"><label>標籤</label><input name="tag" value="${escapeHtml(row?.tag || "")}" placeholder="例如：移動 / 午餐 / 主行程"></div>
+          <div class="field"><label>交通方式</label><input name="transport" value="${escapeHtml(row?.transport || "")}" placeholder="例如：地鐵 / JR / 步行"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>活動內容</label><input name="rowTitle" value="${escapeHtml(row?.title || "")}" placeholder="例如：押上 → 淺草"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>備註</label><input name="note" value="${escapeHtml(row?.note || "")}" placeholder="例如：先放行李 / 看體力決定"></div>
+        </div>
+      `, footerButtons(isNew ? "新增" : "儲存"), () => {
+        const nextStart = formValue("startTime");
+        const nextEnd = formValue("endTime");
+        const nextRow = {
+          id: row?.id || uid(),
+          startTime: nextStart,
+          endTime: nextEnd,
+          time: formatTimeRange(nextStart, nextEnd, ""),
+          tag: formValue("tag"),
+          title: formValue("rowTitle"),
+          transport: formValue("transport"),
+          note: formValue("note")
+        };
+        if(isNew) day.rows.push(nextRow);
+        else Object.assign(row, nextRow);
+        saveTrip();
+        render();
+        closeModal();
+        showToast(isNew ? "已新增行程" : "已更新行程");
+      });
+    }
+
+    function openSpotModal(dayId, spotId = null){
+      const day = findDay(dayId);
+      if(!day) return;
+      const spot = spotId ? day.spots.find(item => item.id === spotId) : null;
+      const isNew = !spot;
+      openModal(isNew ? "新增景點卡" : "編輯景點卡", `
+        <div class="formGrid two">
+          <div class="field"><label>Emoji / 圖示</label><input name="emoji" value="${escapeHtml(spot?.emoji || "📍")}" placeholder="例如：🗼"></div>
+          <div class="field"><label>景點名稱</label><input name="name" value="${escapeHtml(spot?.name || "")}" placeholder="例如：東京晴空塔"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>圖片網址</label><input name="image" value="${escapeHtml(spot?.image || "")}" placeholder="https://..."></div>
+          <div class="field" style="grid-column:1 / -1;"><label>描述</label><textarea name="desc" placeholder="例如：夕陽＋夜景。Solamachi 晚餐">${escapeHtml(spot?.desc || "")}</textarea></div>
+          <div class="field"><label>主按鈕文字</label><input name="primaryText" value="${escapeHtml(spot?.primaryText || "")}" placeholder="例如：票券雲端 / 官網"></div>
+          <div class="field"><label>主按鈕連結</label><input name="primaryUrl" value="${escapeHtml(spot?.primaryUrl || "")}" placeholder="可留空，前台會自動改開 Google 搜尋"></div>
+          <div class="field" style="grid-column:1 / -1;"><label>Google Map 連結</label><input name="mapUrl" value="${escapeHtml(spot?.mapUrl || "")}" placeholder="可留空，前台會自動用景點名稱開 Google Map"></div>
+        </div>
+      `, footerButtons(isNew ? "新增" : "儲存"), () => {
+        const nextSpot = {
+          id: spot?.id || uid(),
+          emoji: formValue("emoji") || "📍",
+          name: formValue("name"),
+          image: cleanUrlText(formValue("image")),
+          desc: formValue("desc"),
+          primaryText: formValue("primaryText"),
+          primaryUrl: cleanUrlText(formValue("primaryUrl")),
+          mapUrl: cleanUrlText(formValue("mapUrl"))
+        };
+        if(isNew) day.spots.push(nextSpot);
+        else Object.assign(spot, nextSpot);
+        saveTrip();
+        render();
+        closeModal();
+        showToast(isNew ? "已新增景點卡" : "已更新景點卡");
+      });
+    }
+
+    function aiPromptTemplate(){
+      return `你是一位專業旅遊行程規劃助理。請依照我提供的旅遊需求，輸出一份可以直接匯入「AI 旅程整合工具」的 JSON。
+
+請嚴格遵守以下規則：
+1. 只輸出 JSON，不要加任何 Markdown code block，不要加說明文字。
+2. JSON 必須可以被 JSON.parse() 解析，請使用雙引號，不要使用註解。
+3. days 裡每一天都要有 title、meta、rows、spots。
+4. info 裡的去回程請拆成日期、星期、開始時間、結束時間與交通說明，時間請使用 HH:mm。
+5. days 裡每一天請提供 month、date、weekday、theme、meta、rows、spots。
+6. rows 是行程表，每筆包含 startTime、endTime、tag、title、transport、note；時間請使用 HH:mm。
+7. spots 是下方景點卡，每筆包含 name、emoji、image、desc、primaryText、primaryUrl、mapUrl。
+8. 圖片請使用可公開瀏覽的圖片網址；如果沒有圖片，可以留空字串。
+9. Google Map 連結請放在 mapUrl，請一律填「純網址字串」，例如 https://www.google.com/maps/search/?api=1&query=景點名稱，不要使用 Markdown 連結格式，不要加 []()，不要留空。
+10. primaryUrl 請一律填「純網址字串」；若沒有官網或票券，請使用 Google 搜尋連結，例如 https://www.google.com/search?q=景點名稱。不要使用 [文字](網址) 這種 Markdown 連結格式，不要加中括號。
+11. 不要輸出 colorIndex，系統會自動分配 Day 色系。
+12. 若資訊未知，請填空字串，不要填 null；但 primaryUrl 與 mapUrl 不要留空，請用純網址格式的 Google 搜尋或 Google Maps 搜尋補上。
+
+請依照這個 JSON 結構輸出：
+{
+  "title": "旅行標題，例如：東京自由行｜6天5夜",
+  "subtitle": "副標，例如：押上住宿・親友同行・賞櫻散步行程",
+  "info": {
+    "stay": "住宿地點或飯店名稱",
+    "outboundMonth": "3",
+    "outboundDate": "12",
+    "outboundWeekday": "週四",
+    "outboundStartTime": "08:50",
+    "outboundEndTime": "12:55",
+    "outboundText": "去程航班或交通資訊，例如：長榮航空 桃園 → 成田",
+    "inboundMonth": "3",
+    "inboundDate": "17",
+    "inboundWeekday": "週二",
+    "inboundStartTime": "13:45",
+    "inboundEndTime": "16:50",
+    "inboundText": "回程航班或交通資訊，例如：星宇航空 成田 → 桃園",
+    "links": [
+      {
+        "label": "按鈕名稱，例如：入境登記",
+        "url": "https://example.com"
+      }
+    ]
+  },
+  "days": [
+    {
+      "title": "Day 1（3/12 週四）行程主題",
+      "month": "3",
+      "date": "12",
+      "weekday": "週四",
+      "theme": "行程主題",
+      "meta": "這一天的簡短摘要",
+      "rows": [
+        {
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "tag": "移動 / 景點 / 用餐 / 購物 / 住宿 / 航班",
+          "title": "行程內容",
+          "transport": "交通方式",
+          "note": "備註"
+        }
+      ],
+      "spots": [
+        {
+          "name": "景點名稱",
+          "emoji": "📍",
+          "image": "https://example.com/image.jpg",
+          "desc": "景點卡描述",
+          "primaryText": "票券 / 官網 / 雲端 / 店家資訊",
+          "primaryUrl": "https://example.com",
+          "mapUrl": "https://www.google.com/maps/search/?api=1&query=景點名稱"
+        }
+      ]
+    }
+  ]
+}
+
+我的旅遊需求如下：
+- 目的地：
+- 日期 / 天數：
+- 人數：
+- 住宿地點：
+- 去程：
+- 回程：
+- 想去的景點：
+- 不想去或想避開的地方：
+- 旅行風格：例如拍照、購物、美食、親子、輕鬆、不走太累
+- 預算或特殊需求：`;
+    }
+
+    async function copyAiTemplate(){
+      const text = aiPromptTemplate();
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast("已複製 AI 匯入範本");
+      }catch(error){
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        try{
+          document.execCommand("copy");
+          showToast("已複製 AI 匯入範本");
+        }catch(copyError){
+          showToast("無法自動複製，請手動複製範本");
+          console.error(copyError);
+        }
+        temp.remove();
+      }
+    }
+
+    function openImportModal(){
+      openModal("AI 匯入行程", `
+        <div class="formGrid">
+          <div class="helpBox">
+            先點「複製範本」，把提示詞貼給 GPT，讓它產出符合格式的 JSON。再把 GPT 回覆的 JSON 貼到下方欄位，按「匯入並覆蓋」即可產生行程頁。
+          </div>
+          <button class="solidBtn" type="button" data-copy-ai-template>複製範本</button>
+          <div class="field">
+            <label>貼上 AI 產生的 JSON</label>
+            <textarea class="codeBox" name="importJson" placeholder="請貼上 GPT 產生的 JSON。匯入後會覆蓋目前頁面資料，並儲存在本機瀏覽器。"></textarea>
+          </div>
+          <div class="helpBox">
+            提醒：AI 回覆時請只保留純 JSON，不要包含 Markdown code block 標記。Day 色系不需要提供，系統會自動分配不重複色系。
+          </div>
+        </div>
+      `, footerButtons("匯入並覆蓋"), () => {
+        const raw = formValue("importJson");
+        if(!raw){
+          showToast("請先貼上 JSON");
+          return;
+        }
+        try{
+          const parsed = JSON.parse(raw);
+          tripData = normalizeTrip(parsed);
+          ensureUniqueColors(tripData.days);
+          saveTrip();
+          render();
+          closeModal();
+          showToast("AI 行程已匯入");
+        }catch(error){
+          showToast("JSON 格式錯誤，請檢查逗號與引號");
+          console.error(error);
+        }
+      });
+    }
+
+    function exportCurrentHtml(){
+      saveTrip();
+      const data = normalizeTrip(tripData);
+      const json = JSON.stringify(data, null, 2).replace(/<\/script/gi, "<\\/script");
+      const htmlEl = document.documentElement.cloneNode(true);
+
+      htmlEl.classList.remove("is-lock");
+      htmlEl.dataset.theme = "light";
+      htmlEl.querySelectorAll(".is-open").forEach(el => el.classList.remove("is-open"));
+      htmlEl.querySelectorAll(".is-show").forEach(el => el.classList.remove("is-show"));
+      htmlEl.querySelectorAll("#adminMenu").forEach(el => el.classList.remove("is-open"));
+      htmlEl.querySelectorAll("#menuToggle").forEach(el => el.setAttribute("aria-expanded", "false"));
+      htmlEl.querySelectorAll("#modalOverlay").forEach(el => {
+        el.classList.remove("is-open");
+        el.setAttribute("aria-hidden", "true");
+      });
+      const embedded = htmlEl.querySelector("#trip-data-json");
+      if(embedded) embedded.textContent = `\n${json}\n  `;
+
+      let html = "<!doctype html>\n" + htmlEl.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeTitle = String(data.title || "trip-page").replace(/[\\/:*?\"<>|]+/g, "").trim() || "trip-page";
+      a.href = url;
+      a.download = `${safeTitle}-export.html`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("已匯出目前版本 HTML");
+    }
+
+    function resetTrip(){
+      if(!confirm("確定要恢復預設？目前本機儲存的內容會被清空，改成空白三天。")) return;
+      tripData = defaultTrip();
+      saveTrip();
+      render();
+      showToast("已恢復空白三天預設");
+    }
+
+    function toggleTheme(){
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem(THEME_KEY, next);
+      renderThemeState();
+      showToast(next === "dark" ? "已切換深色模式" : "已切換淺色模式");
+    }
+
+    function initTheme(){
+      const saved = localStorage.getItem(THEME_KEY);
+      document.documentElement.dataset.theme = saved || "light";
+    }
+
+    function closeMenu(){
+      $("#adminMenu").classList.remove("is-open");
+      $("#menuToggle").setAttribute("aria-expanded", "false");
+    }
+
+    document.addEventListener("click", event => {
+      const menu = $("#adminMenu");
+      const toggle = $("#menuToggle");
+      if(toggle.contains(event.target)){
+        const isOpen = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        return;
+      }
+      if(menu.classList.contains("is-open") && !menu.contains(event.target)) closeMenu();
+
+      const actionButton = event.target.closest("[data-action]");
+      if(actionButton){
+        event.preventDefault();
+        event.stopPropagation();
+        const action = actionButton.dataset.action;
+        const dayId = actionButton.dataset.dayId;
+        const rowId = actionButton.dataset.rowId;
+        const spotId = actionButton.dataset.spotId;
+        if(action === "edit-day") openDayModal(dayId);
+        if(action === "delete-day"){
+          if(confirm("確定刪除這一天？")){
+            tripData.days = tripData.days.filter(day => day.id !== dayId);
+            renumberDays();
+            saveTrip();
+            render();
+            showToast("已刪除 Day");
+          }
+        }
+        if(action === "add-row") openRowModal(dayId);
+        if(action === "edit-row") openRowModal(dayId, rowId);
+        if(action === "delete-row"){
+          const day = findDay(dayId);
+          if(day && confirm("確定刪除這筆行程？")){
+            day.rows = day.rows.filter(row => row.id !== rowId);
+            saveTrip();
+            render();
+            showToast("已刪除行程");
+          }
+        }
+        if(action === "add-spot") openSpotModal(dayId);
+        if(action === "edit-spot") openSpotModal(dayId, spotId);
+        if(action === "delete-spot"){
+          const day = findDay(dayId);
+          if(day && confirm("確定刪除這張景點卡？")){
+            day.spots = day.spots.filter(spot => spot.id !== spotId);
+            saveTrip();
+            render();
+            showToast("已刪除景點卡");
+          }
+        }
+      }
+
+      if(event.target.matches("[data-modal-cancel]")) closeModal();
+      if(event.target.matches("[data-copy-ai-template]")){
+        event.preventDefault();
+        copyAiTemplate();
+      }
+      if(event.target.matches("[data-remove-link]")){
+        const item = event.target.closest(".linkItem");
+        if(item) item.remove();
+      }
+      if(event.target.matches("#addLinkField")){
+        $("#linkList").insertAdjacentHTML("beforeend", linkItemHtml("", ""));
+      }
+    });
+
+    $("#editToggle").addEventListener("click", () => {
+      isEdit = !isEdit;
+      render();
+      closeMenu();
+      showToast(isEdit ? "已開啟編輯模式" : "已關閉編輯模式");
+    });
+    $("#themeToggle").addEventListener("click", () => {
+      toggleTheme();
+      closeMenu();
+    });
+    $("#inlineEditInfoBtn").addEventListener("click", () => {
+      openInfoModal();
+    });
+    $("#inlineAddDayBtn").addEventListener("click", () => {
+      openDayModal();
+    });
+    $("#importBtn").addEventListener("click", () => {
+      closeMenu();
+      openImportModal();
+    });
+    $("#exportHtmlBtn").addEventListener("click", () => {
+      closeMenu();
+      exportCurrentHtml();
+    });
+    $("#resetBtn").addEventListener("click", () => {
+      closeMenu();
+      resetTrip();
+    });
+    $("#modalClose").addEventListener("click", closeModal);
+    $("#modalOverlay").addEventListener("click", event => {
+      if(event.target.id === "modalOverlay") closeModal();
+    });
+    $("#modalForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if(typeof modalSubmit === "function") modalSubmit();
+    });
+    document.addEventListener("keydown", event => {
+      if(event.key === "Escape"){
+        closeMenu();
+        if($("#modalOverlay").classList.contains("is-open")) closeModal();
+      }
+    });
+
+    document.addEventListener("toggle", event => {
+      const detail = event.target;
+      if(detail.tagName === "DETAILS" && detail.open && detail.closest("#dayPanel")){
+        const y = detail.getBoundingClientRect().top + window.scrollY - 14;
+        window.scrollTo({ top: y, behavior: "smooth" });
+      }
+    }, true);
+
+    initTheme();
+    render();
+  </script>
+
+</body></html>
